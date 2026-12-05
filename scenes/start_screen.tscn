@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dobgkfxbgyjiq"]
+
+[ext_resource type="Script" uid="uid://c4lco6kwhwoem" path="res://scripts/StartScreen.cs" id="1_tx5wa"]
+
+[node name="startScreen" type="Node2D" unique_id=908688120 node_paths=PackedStringArray("nameInpt", "ListLabel")]
+script = ExtResource("1_tx5wa")
+nameInpt = NodePath("opinionInput")
+ListLabel = NodePath("opinionList")
+
+[node name="opinionInput" type="LineEdit" parent="." unique_id=1610429736]
+offset_left = 296.0
+offset_top = 224.0
+offset_right = 456.0
+offset_bottom = 255.0
+placeholder_text = "opinion here"
+
+[node name="addOpinionButton" type="Button" parent="." unique_id=596913012]
+offset_left = 480.0
+offset_top = 224.0
+offset_right = 608.0
+offset_bottom = 255.0
+text = "add opinion"
+
+[node name="GoToButton" type="Button" parent="." unique_id=1077037884]
+offset_left = 472.0
+offset_top = 464.0
+offset_right = 600.0
+offset_bottom = 495.0
+text = "initialize"
+
+[node name="opinionList" type="Label" parent="." unique_id=526311722]
+offset_left = 840.0
+offset_top = 264.0
+offset_right = 1080.0
+offset_bottom = 456.0
+
+[node name="Label2" type="Label" parent="opinionList" unique_id=878521704]
+layout_mode = 0
+offset_top = -24.0
+offset_right = 134.0
+offset_bottom = -1.0
+text = "tracked opinions:"
+
+[connection signal="pressed" from="addOpinionButton" to="." method="_on_add_opinion_button_pressed"]
+[connection signal="pressed" from="GoToButton" to="." method="_on_go_to_button_pressed"]

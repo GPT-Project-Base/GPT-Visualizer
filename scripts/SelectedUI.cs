@@ -10,11 +10,25 @@ public partial class SelectedUI : Node
 	[Export]public LocationManager locationManager;
 	[Export]public PeopleManager peopleManager;
 
+	[Export] private PackedScene uiRowScene;
 
 	public override void _Ready()
 	{
 		//locationManager = GetNode<LocationManager>("/root/LocationManager");
 		GD.Print(locationManager.selectedLocationID);
+
+		//attach UI rows for everey opinion in OpinionsManager.Instance.OpinionList
+		foreach (Opinion op in OpinionsManager.Instance.OpinionList)
+		{
+			//GD.Print(op.getName());
+			//create a new row for the opinion
+			var row = uiRowScene.Instantiate<UiRow>();
+			//add the row as child to PersonUI
+			PersonUI.AddChild(row);
+			//set opinion to row
+			row.setOpinion(op);
+		}
+
 	}
 
 	//switch between location and person UI

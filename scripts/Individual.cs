@@ -12,8 +12,7 @@ public partial class Individual : Control
 	
 	[Export] public float interactChance;
 	[Export] public float influenceChance;
-	[Export] public Godot.Collections.Array<float> opinions;//range -1,1
-	[Export] public Godot.Collections.Array<float> opinionStrength;//range 0,1
+	[Export] public Godot.Collections.Array<Opinion> opinions;//range -1,1
 
 	//constructor
 	public Individual()

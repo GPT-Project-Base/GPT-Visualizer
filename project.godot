@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="visualizerA"
-run/main_scene="uid://l45pytq6b5xw"
+run/main_scene="uid://dobgkfxbgyjiq"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+OpinionsManager="*uid://qppauo2pknab"
 
 [display]
 
