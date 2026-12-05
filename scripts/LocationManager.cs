@@ -13,6 +13,7 @@ public partial class LocationManager : Node2D
 	[Export] public Label selectedLocationLabel;
 	public Location selectedLocation;
 	[Export] public int selectedLocationID = -1;
+	[Export] public PeopleManager peopleManager;
 
 
 	public override void _Input(InputEvent @event)
@@ -53,13 +54,39 @@ public partial class LocationManager : Node2D
 		{
 			Location locationInstance = locationObject.Instantiate<Location>();
 			locationInstance.LocationID = Locations.Count;
+			locationInstance.PersonAdded += OnPersonAdded;
 			Locations.Add(locationInstance);
 			gridContainer.AddChild(locationInstance);
 			selectedLocationID = locationInstance.LocationID;
 			updateUI(selectedLocationID);
+			
 		}
 		//PrintAllLocs();
+		peopleManager._on_selected_location_changed();
 	}//end of AddLocation
+
+	private void OnPersonAdded(int locationID)
+	{
+		if (locationID == selectedLocationID)
+		{
+			detectNewPerson();
+		}
+	}
+
+	private void detectNewPerson()
+	{	
+	//check if the selected location has a new person that is not in the peopleHere array
+		if (selectedLocationID != -1)
+		{
+			foreach (Individual individual in selectedLocation.PeopleHere)
+			{
+				if (!peopleManager.peopleHere.Contains(individual))
+				{
+					peopleManager.peopleHere.Add(individual);
+				}
+			}
+		}
+	}
 
 	private void PrintAllLocs(){
 		foreach (Location loc in Locations){

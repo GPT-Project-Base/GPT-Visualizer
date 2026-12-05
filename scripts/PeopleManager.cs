@@ -3,6 +3,8 @@ using System;
 
 public partial class PeopleManager : Node2D
 {
+	public static PeopleManager Instance {get; private set;}
+	
 	//data
 	[Export] public Godot.Collections.Array<Individual> peopleHere;
 
@@ -15,7 +17,7 @@ public partial class PeopleManager : Node2D
 	[Export] public Label selectedPersonLabel;
 	[Export] public int selectedPersonID = -1;
 
-	private void _on_selected_location_changed()
+	public void _on_selected_location_changed()
 	{
 		//GD.Print("LocationChanged");
 		//when leftButton is pressed, empty the peopleHere array and fill it with the people from the selected location
@@ -50,7 +52,7 @@ public partial class PeopleManager : Node2D
 		UpdateUI();
 	}
 
-	private void UpdateUI()
+	public void UpdateUI()
 	{
 		//GD.Print(selectedPersonID);
 		if(selectedPersonID == -1)

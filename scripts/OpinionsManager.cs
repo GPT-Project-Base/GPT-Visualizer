@@ -7,7 +7,7 @@ public partial class OpinionsManager : Node
 	
 	//public static String e = "e";
 	
-	public Godot.Collections.Array<Opinion> OpinionList = new();
+	[Export] public Godot.Collections.Array<Opinion> OpinionList = new();
 
 	public override void _Ready(){
 		Instance = this;

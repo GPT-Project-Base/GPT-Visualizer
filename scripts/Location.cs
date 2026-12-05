@@ -5,7 +5,9 @@ using System;
 [GlobalClass]
 public partial class Location : Control
 {
-	
+	[Signal] public delegate void PersonAddedEventHandler(int locationID);
+
+
 	//data
 	[Export] public string LocationName { get; set; } = "Location Name";
 	[Export] public int LocationID { get; set; } = 0;
@@ -20,7 +22,6 @@ public partial class Location : Control
 	[Export] private LineEdit nameInpt;
 	[Export] private ColorRect selectedIndicatorF;
 	[Export] private ColorRect selectedIndicatorT;
-	
 	[Export] public PackedScene individualObject;
 
 
@@ -28,7 +29,6 @@ public partial class Location : Control
 	public override void _Ready()
 	{
 		nameLabel.Text = "Location" + LocationID;
-
 	}
 
 	public void AddIndividual()
@@ -45,8 +45,8 @@ public partial class Location : Control
 			gridContainer.AddChild(individualInstance);
 			PeopleHere.Add(individualInstance);
 		}
-		
 	}
+	
 	public void AddIndividual(int id, string name)
 	{//add individual with id and name
 		Individual individual = new Individual(id, name);
@@ -61,6 +61,7 @@ public partial class Location : Control
 			gridContainer.AddChild(individualInstance);
 		}
 	}
+	
 	public void AddIndividual(string name)
 	{//add individual with name and set id to position in list
 		Individual individual = new Individual(PeopleHere.Count+1, name);
@@ -94,8 +95,12 @@ public partial class Location : Control
 		{//only add individual if nameInpt has text then clear the text
 			AddIndividual(nameInpt.Text);
 			nameInpt.Text = "";
+			EmitSignal(SignalName.PersonAdded, LocationID);
+		}else{
+			AddIndividual("juan");
+			nameInpt.Text = "";
+			EmitSignal(SignalName.PersonAdded, LocationID);
 		}
-		
 	}
 
 	public void isSelected(bool selected){

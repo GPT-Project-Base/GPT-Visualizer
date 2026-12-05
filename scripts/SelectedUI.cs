@@ -4,9 +4,11 @@ using System;
 public partial class SelectedUI : Node
 {
 
+	[Export] public Container locationScroll;
 	[Export] public VBoxContainer LocationUI;
+	[Export] public Container peopleScroll;
 	[Export] public VBoxContainer PersonUI;
-
+	
 	[Export]public LocationManager locationManager;
 	[Export]public PeopleManager peopleManager;
 
@@ -38,12 +40,16 @@ public partial class SelectedUI : Node
 		//set loccation ui if no individual is selected, person ui otherwise
 		if (selected == -1)
 		{
+			locationScroll.Visible = true;
 			LocationUI.Visible = true;
+			peopleScroll.Visible = false;
 			PersonUI.Visible = false;
 		}
 		else
 		{
+			locationScroll.Visible = false;
 			LocationUI.Visible = false;
+			peopleScroll.Visible = true;
 			PersonUI.Visible = true;
 		}
 	}

@@ -7,13 +7,14 @@
 [ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="4_qb5r0"]
 [ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/ui_row.tscn" id="5_g4qs5"]
 
-[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel")]
+[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager")]
 texture = ExtResource("1_f7wec")
 script = ExtResource("1_syfho")
 Locations = []
 gridContainer = NodePath("ScrollContainer/GridContainer")
 locationObject = ExtResource("2_f7wec")
 selectedLocationLabel = NodePath("sideUI/background/Container/LocationSelectUi/Container/selectedLocationLabel")
+peopleManager = NodePath("PeopleManager")
 
 [node name="sideUI" type="Control" parent="." unique_id=125667393]
 layout_mode = 3
@@ -100,12 +101,14 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "  >  "
 
-[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("LocationUI", "PersonUI", "locationManager", "peopleManager")]
+[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("locationScroll", "LocationUI", "peopleScroll", "PersonUI", "locationManager", "peopleManager")]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 color = Color(0.1022433, 0.10224318, 0.10224324, 1)
 script = ExtResource("4_qb5r0")
+locationScroll = NodePath("locationScroll")
 LocationUI = NodePath("locationScroll/LocationStats")
+peopleScroll = NodePath("personScroll")
 PersonUI = NodePath("personScroll/PersonStats")
 locationManager = NodePath("../../../..")
 peopleManager = NodePath("../../../../PeopleManager")
@@ -142,11 +145,16 @@ layout_mode = 2
 text = "Person Stats"
 
 [node name="AddLocationButton" type="Button" parent="sideUI/background" unique_id=1788311036]
-layout_mode = 0
-offset_left = 27.0
-offset_top = 568.0
-offset_right = 203.0
-offset_bottom = 624.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.231
+anchor_top = 0.87700003
+anchor_right = 0.795
+anchor_bottom = 0.96300006
+offset_left = -0.071998596
+offset_top = -0.2960205
+offset_right = -0.040008545
+offset_bottom = -0.024047852
 text = "add location"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1986620999]
