@@ -1,27 +1,61 @@
 using Godot;
 using System;
 
+
 public partial class UiRow : HBoxContainer
 {
 	[Export] public Opinion opinion;
-	
+
+	[Export] public string name;
 	[Export] public float value;
+	[Export] public float strength;
 	
 	//nodes
-	[Export] private Label name;
+	[Export] private Label nameLabel;
+	[Export] private Label valueLabel;
+	[Export] private Label strengthLabel;
+	[Export] private HSlider opinionValueSlider;
 	[Export] private HSlider opinionStrengthSlider;
 	
 	public void setOpinion(Opinion inp){
 		opinion = inp;
+		name = inp.getName();
 		value = 0F;
+		strength = 0.5F;
 		//apply to ui
-		name.Text = value+inp.getName();
-		opinionStrengthSlider.Value = value*100;
+		nameLabel.Text = value+" : "+name;
+		SetDisplayedValue(inp.value);
+		SetDisplayedStrength(inp.strength);
 	}
 
 	private void _on_h_slider_value_changed(float v){
 		value = v/100.0F;
-		name.Text = value + opinion.getName();
+		valueLabel.Text = "V: "+value +" : "+ opinion.getName();
 	}
+	
+	private void _on_strength_sldier_value_changed(float v){
+		strength = v/100.0F;
+		strengthLabel.Text = "S: "+strength + " : " + opinion.getName();
+	}
+
+	public void SetDisplayedValue(float newValue)
+	{
+		opinionValueSlider.SetValueNoSignal(newValue * 100);
+		value = (float)(opinionValueSlider.Value / 100.0);
+		nameLabel.Text = value + " : " + opinion.getName();
+	}
+
+	public void SetDisplayedStrength(float newStrength)
+	{
+		opinionStrengthSlider.SetValueNoSignal(newStrength * 100);
+		strength = (float)(opinionStrengthSlider.Value / 100.0);
+		strengthLabel.Text = "S: " + strength + " : " + opinion.getName();
+	}
+
+	//public UiRow(Opinion op)
+	//{
+	//	this.name = op.getName();
+	//	this.value = 0F;
+	//}
 
 }

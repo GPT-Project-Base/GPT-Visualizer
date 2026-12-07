@@ -18,7 +18,8 @@ public partial class Location : Control
 	
 	//assets
 	[Export] private Label nameLabel;
-	[Export] private GridContainer gridContainer;
+	[Export] private Control gridContainer;
+	//[Export] private ScrollContainer scrollContainer;
 	[Export] private LineEdit nameInpt;
 	[Export] private ColorRect selectedIndicatorF;
 	[Export] private ColorRect selectedIndicatorT;
@@ -31,59 +32,63 @@ public partial class Location : Control
 		nameLabel.Text = "Location" + LocationID;
 	}
 
-	public void AddIndividual()
-	{//add blank individual
-		Individual individual = new Individual();
+	//public void AddIndividual()
+	//{//add blank individual
+	//	Individual individual = new Individual();
 		
-		//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
-		if(individualObject != null)
-		{
-			Individual individualInstance = individualObject.Instantiate<Individual>();
-			individualInstance.id = individual.id;
-			individualInstance.name = individual.name;
-			individualInstance.locationId = LocationID;
-			gridContainer.AddChild(individualInstance);
-			PeopleHere.Add(individualInstance);
-		}
-	}
+	//	//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
+	//	if(individualObject != null)
+	//	{
+	//		Individual individualInstance = individualObject.Instantiate<Individual>();
+	//		individualInstance.id = individual.id;
+	//		individualInstance.name = individual.name;
+	//		individualInstance.locationId = LocationID;
+	//		gridContainer.AddChild(individualInstance);
+	//		PeopleHere.Add(individualInstance);
+	//	}
+		
+	//}
 	
-	public void AddIndividual(int id, string name)
-	{//add individual with id and name
-		Individual individual = new Individual(id, name);
-		PeopleHere.Add(individual);
-		//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
-		if (individualObject != null)
-		{
-			Individual individualInstance = individualObject.Instantiate<Individual>();
-			individualInstance.id = individual.id;
-			individualInstance.name = individual.name;
-			individualInstance.locationId = LocationID;
-			gridContainer.AddChild(individualInstance);
-		}
-	}
+	//public void AddIndividual(int id, string name)
+	//{//add individual with id and name
+	//	Individual individual = new Individual(id, name);
+	//	PeopleHere.Add(individual);
+	//	//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
+	//	if (individualObject != null)
+	//	{
+	//		Individual individualInstance = individualObject.Instantiate<Individual>();
+	//		individualInstance.id = individual.id;
+	//		individualInstance.name = individual.name;
+	//		individualInstance.locationId = LocationID;
+	//		gridContainer.AddChild(individualInstance);
+	//	}
+		
+	//}
 	
 	public void AddIndividual(string name)
 	{//add individual with name and set id to position in list
-		Individual individual = new Individual(PeopleHere.Count+1, name);
-		PeopleHere.Add(individual);
-		//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
-		if (individualObject != null)
+		if (individualObject == null)
 		{
-			Individual individualInstance = individualObject.Instantiate<Individual>();
-			individualInstance.id = individual.id;
-			individualInstance.name = individual.name;
-			individualInstance.locationId = LocationID;
-			gridContainer.AddChild(individualInstance);
+			GD.PushError("Individual scene is not assigned.");
+			return;
 		}
+
+		Individual individual = individualObject.Instantiate<Individual>();
+		individual.id = PeopleHere.Count + 1;
+		individual.name = name;
+		individual.locationId = LocationID;
+		gridContainer.AddChild(individual);
+		PeopleHere.Add(individual);
+
 	}
 
 	public override void _Input(InputEvent @event)
 	{
 		//when the testButton is pressed and the nameInpt is not empty, print the nameInpt text
-		if (@event.IsActionPressed("testButton") )
-		{
-			GD.Print(nameInpt.Text);
-		}
+		//if (@event.IsActionPressed("testButton") )
+		//{
+		//	GD.Print(nameInpt.Text);
+		//}
 		if(@event.IsActionPressed("Enter")){
 			_on_button_pressed();
 		}
@@ -97,7 +102,8 @@ public partial class Location : Control
 			nameInpt.Text = "";
 			EmitSignal(SignalName.PersonAdded, LocationID);
 		}else{
-			AddIndividual("juan");
+			var newName = "juan " + (PeopleHere.Count + 1);
+			AddIndividual(newName);
 			nameInpt.Text = "";
 			EmitSignal(SignalName.PersonAdded, LocationID);
 		}

@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/PeopleManager.cs" id="4_4x7gm"]
 [ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="4_qb5r0"]
 [ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/ui_row.tscn" id="5_g4qs5"]
+[ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/average_row.tscn" id="6_s8wf2"]
+[ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_ui2jt"]
 
-[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager")]
+[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI")]
 texture = ExtResource("1_f7wec")
 script = ExtResource("1_syfho")
 Locations = []
@@ -15,6 +17,7 @@ gridContainer = NodePath("ScrollContainer/GridContainer")
 locationObject = ExtResource("2_f7wec")
 selectedLocationLabel = NodePath("sideUI/background/Container/LocationSelectUi/Container/selectedLocationLabel")
 peopleManager = NodePath("PeopleManager")
+selectedUI = NodePath("sideUI/background/Container/ColorRect")
 
 [node name="sideUI" type="Control" parent="." unique_id=125667393]
 layout_mode = 3
@@ -101,7 +104,7 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "  >  "
 
-[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("locationScroll", "LocationUI", "peopleScroll", "PersonUI", "locationManager", "peopleManager")]
+[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("locationScroll", "LocationUI", "peopleScroll", "PersonUI", "interactChanceSlider", "locationManager", "peopleManager")]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 color = Color(0.1022433, 0.10224318, 0.10224324, 1)
@@ -110,9 +113,11 @@ locationScroll = NodePath("locationScroll")
 LocationUI = NodePath("locationScroll/LocationStats")
 peopleScroll = NodePath("personScroll")
 PersonUI = NodePath("personScroll/PersonStats")
+interactChanceSlider = NodePath("personScroll/PersonStats/interactChanceRow/HSlider")
 locationManager = NodePath("../../../..")
 peopleManager = NodePath("../../../../PeopleManager")
 uiRowScene = ExtResource("5_g4qs5")
+averageRowScene = ExtResource("6_s8wf2")
 
 [node name="locationScroll" type="ScrollContainer" parent="sideUI/background/Container/ColorRect" unique_id=1348189483]
 layout_mode = 1
@@ -123,6 +128,7 @@ offset_right = -0.6880188
 
 [node name="LocationStats" type="VBoxContainer" parent="sideUI/background/Container/ColorRect/locationScroll" unique_id=1057554642]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="sideUI/background/Container/ColorRect/locationScroll/LocationStats" unique_id=1759709057]
 layout_mode = 2
@@ -136,13 +142,29 @@ anchors_preset = -1
 anchor_right = 0.9990001
 anchor_bottom = 1.0
 offset_right = -0.6880188
+script = ExtResource("6_ui2jt")
 
 [node name="PersonStats" type="VBoxContainer" parent="sideUI/background/Container/ColorRect/personScroll" unique_id=1921705550]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Label2" type="Label" parent="sideUI/background/Container/ColorRect/personScroll/PersonStats" unique_id=1826887821]
 layout_mode = 2
 text = "Person Stats"
+
+[node name="interactChanceRow" type="HBoxContainer" parent="sideUI/background/Container/ColorRect/personScroll/PersonStats" unique_id=66981671]
+custom_minimum_size = Vector2(248, 23)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="sideUI/background/Container/ColorRect/personScroll/PersonStats/interactChanceRow" unique_id=794965666]
+layout_mode = 2
+text = "Interact Chance"
+
+[node name="HSlider" type="HSlider" parent="sideUI/background/Container/ColorRect/personScroll/PersonStats/interactChanceRow" unique_id=1780912383]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 4
+value = 50.0
 
 [node name="AddLocationButton" type="Button" parent="sideUI/background" unique_id=1788311036]
 layout_mode = 1

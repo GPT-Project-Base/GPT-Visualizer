@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bbk5uje8gd73c"]
+
+[ext_resource type="Script" uid="uid://ju875qti7h3q" path="res://scripts/AverageRow.cs" id="1_02vdu"]
+
+[node name="averageRow" type="HBoxContainer" unique_id=767651932 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel")]
+anchors_preset = -1
+anchor_right = 0.21700001
+anchor_bottom = 0.07700001
+offset_right = -249.98401
+offset_bottom = -49.896004
+size_flags_horizontal = 3
+script = ExtResource("1_02vdu")
+nameLabel = NodePath("nameLabel")
+valueLabel = NodePath("VBoxContainer/valueLabel")
+strengthLabel = NodePath("VBoxContainer/strengthLabel")
+
+[node name="nameLabel" type="Label" parent="." unique_id=1632040261]
+layout_mode = 2
+text = "opinionName: "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1878982923]
+layout_mode = 2
+
+[node name="valueLabel" type="Label" parent="VBoxContainer" unique_id=435195040]
+layout_mode = 2
+text = "average value"
+
+[node name="strengthLabel" type="Label" parent="VBoxContainer" unique_id=315229273]
+layout_mode = 2
+text = "average strength"

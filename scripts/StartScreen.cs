@@ -10,7 +10,8 @@ public partial class StartScreen : Node2D
 	
 	[Export] private LineEdit nameInpt;
 	[Export] private Label ListLabel;
-	
+	private int opinionCount = 0;
+
 	private void _on_add_opinion_button_pressed(){
 		
 		if(nameInpt.Text != "")
@@ -20,9 +21,9 @@ public partial class StartScreen : Node2D
 		}
 		else
 		{
-			addOpinion();
+			addOpinion(opinionCount.ToString());
 		}
-		
+		opinionCount += 1;
 	}
 	
 	public void addOpinion(String name){

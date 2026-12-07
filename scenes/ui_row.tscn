@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bcjvwbnrohg8f" path="res://scripts/scripts/UiRow.cs" id="1_cj03f"]
 
-[node name="UIRow" type="HBoxContainer" unique_id=1459322371 node_paths=PackedStringArray("name", "opinionStrengthSlider")]
+[node name="UIRow" type="HBoxContainer" unique_id=1459322371 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel", "opinionValueSlider", "opinionStrengthSlider")]
 offset_right = 248.0
 offset_bottom = 23.0
 script = ExtResource("1_cj03f")
-name = NodePath("Label")
-opinionStrengthSlider = NodePath("VBoxContainer/HSlider")
+nameLabel = NodePath("Label")
+valueLabel = NodePath("VBoxContainer/HBoxContainer/valueLabel")
+strengthLabel = NodePath("VBoxContainer/HBoxContainer2/strengthLeable")
+opinionValueSlider = NodePath("VBoxContainer/HBoxContainer/valueSlider")
+opinionStrengthSlider = NodePath("VBoxContainer/HBoxContainer2/strengthSldier")
 
 [node name="Label" type="Label" parent="." unique_id=1259254478]
 custom_minimum_size = Vector2(100, 0)
@@ -18,14 +21,29 @@ horizontal_alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=608277278]
 layout_mode = 2
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer" unique_id=115424815]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=156806110]
+layout_mode = 2
+
+[node name="valueLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=724208699]
+layout_mode = 2
+text = "value"
+
+[node name="valueSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=115424815]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 min_value = -100.0
 
-[node name="HSlider2" type="HSlider" parent="VBoxContainer" unique_id=899044897]
-visible = false
-custom_minimum_size = Vector2(120, 0)
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1205757330]
 layout_mode = 2
 
-[connection signal="value_changed" from="VBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[node name="strengthLeable" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1185273826]
+layout_mode = 2
+text = "strength"
+
+[node name="strengthSldier" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=899044897]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+value = 50.0
+
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/valueSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer2/strengthSldier" to="." method="_on_strength_sldier_value_changed"]

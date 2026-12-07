@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cd65c8lffhsyn" path="res://scenes/individual.tscn" id="1_gjgjs"]
 [ext_resource type="Script" uid="uid://dpp4olupflmpa" path="res://scripts/Location.cs" id="1_j6npq"]
+[ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/scripts/scroll_container.gd" id="3_nnb31"]
 
 [node name="location" type="Control" unique_id=1223170069 node_paths=PackedStringArray("PeopleHere", "nameLabel", "gridContainer", "nameInpt", "selectedIndicatorF", "selectedIndicatorT")]
 custom_minimum_size = Vector2(384, 256)
@@ -27,20 +28,18 @@ offset_bottom = 23.0
 text = "Location #"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=310839879]
+custom_minimum_size = Vector2(304, 224)
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.125
 anchor_right = 0.79200006
 anchor_bottom = 1.0
 offset_right = -0.12802124
-grow_horizontal = 2
-grow_vertical = 2
+script = ExtResource("3_nnb31")
 
-[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=1834244346]
-custom_maximum_size = Vector2(300, 300)
+[node name="GridContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1514041198]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
 
 [node name="addPersonButton" type="Button" parent="." unique_id=469088998]
 layout_mode = 0

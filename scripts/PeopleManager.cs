@@ -29,6 +29,8 @@ public partial class PeopleManager : Node2D
 				peopleHere.Add(individual);
 			}
 		}
+		selectedPersonID = -1;
+		UpdateUI();
 	}
 	
 	private void _on_left_person_button_pressed(){

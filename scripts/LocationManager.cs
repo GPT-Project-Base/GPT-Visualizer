@@ -14,6 +14,7 @@ public partial class LocationManager : Node2D
 	public Location selectedLocation;
 	[Export] public int selectedLocationID = -1;
 	[Export] public PeopleManager peopleManager;
+	[Export] public SelectedUI selectedUI;
 
 
 	public override void _Input(InputEvent @event)
@@ -37,6 +38,7 @@ public partial class LocationManager : Node2D
 			selectedLocation = Locations[locationID];
 		}
 		loopThroughLocationsAndChangecolor();
+		peopleManager._on_selected_location_changed();
 	}
 
 	private void _on_add_location_pressed()
@@ -57,12 +59,19 @@ public partial class LocationManager : Node2D
 			locationInstance.PersonAdded += OnPersonAdded;
 			Locations.Add(locationInstance);
 			gridContainer.AddChild(locationInstance);
-			selectedLocationID = locationInstance.LocationID;
-			updateUI(selectedLocationID);
+			if(selectedLocationID == -1){
+				selectedLocationID = locationInstance.LocationID;
+				updateUI(selectedLocationID);
+			}
+			
 			
 		}
 		//PrintAllLocs();
-		peopleManager._on_selected_location_changed();
+		//update the UIs
+		//set selectedPersonId in peopleManager to -1 to select average
+		
+
+
 	}//end of AddLocation
 
 	private void OnPersonAdded(int locationID)
@@ -70,6 +79,10 @@ public partial class LocationManager : Node2D
 		if (locationID == selectedLocationID)
 		{
 			detectNewPerson();
+			if(peopleManager.selectedPersonID == -1)
+			{
+				peopleManager.UpdateUI();
+			}
 		}
 	}
 
