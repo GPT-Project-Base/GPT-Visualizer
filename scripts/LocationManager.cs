@@ -63,13 +63,22 @@ public partial class LocationManager : Node2D
 				selectedLocationID = locationInstance.LocationID;
 				updateUI(selectedLocationID);
 			}
-			
-			
+
+			//add column to OpinionsManager.PeopleInLocations
+			if (OpinionsManager.Instance.PeopleInLocations.Count < Locations.Count)
+			{
+				OpinionsManager.Instance.PeopleInLocations.Add(new Godot.Collections.Array<Individual>());
+			}
+			else
+			{
+				GD.PushWarning("PeopleInLocations already has a column for this location.");
+			}
+
 		}
 		//PrintAllLocs();
 		//update the UIs
 		//set selectedPersonId in peopleManager to -1 to select average
-		
+
 
 
 	}//end of AddLocation
@@ -96,6 +105,8 @@ public partial class LocationManager : Node2D
 				if (!peopleManager.peopleHere.Contains(individual))
 				{
 					peopleManager.peopleHere.Add(individual);
+					//OpinionsManager.Instance.PeopleInLocations[selectedLocationID].Add(individual);
+					
 				}
 			}
 		}

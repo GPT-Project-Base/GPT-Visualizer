@@ -25,8 +25,10 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="valueLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=724208699]
+custom_minimum_size = Vector2(70, 0)
+custom_maximum_size = Vector2(70, -1)
 layout_mode = 2
-text = "value"
+text = "V: "
 
 [node name="valueSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=115424815]
 custom_minimum_size = Vector2(120, 0)
@@ -37,8 +39,10 @@ min_value = -100.0
 layout_mode = 2
 
 [node name="strengthLeable" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1185273826]
+custom_minimum_size = Vector2(70, 0)
+custom_maximum_size = Vector2(70, -1)
 layout_mode = 2
-text = "strength"
+text = "S: "
 
 [node name="strengthSldier" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=899044897]
 custom_minimum_size = Vector2(120, 0)

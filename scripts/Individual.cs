@@ -45,8 +45,7 @@ public partial class Individual : Control
 		GD.Print($"Opinions:");
 		foreach (Opinion op in opinions)
 		{
-			GD.Print($"Opinion: {op.getName()}, Value: {op.value}, Strength: {op.strength}");
-
+			GD.Print($"{op.getName()}, Value: {op.value}, Strength: {op.strength}");
 		}
 		GD.Print("---------");
 	}

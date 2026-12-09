@@ -70,9 +70,16 @@ public partial class PeopleManager : Node2D
 	}
 
 	private void _on_remove_person_button_pressed(){
-		if(selectedPersonID != -1 || locationManager.selectedLocationID != -1){
+		if(selectedPersonID != -1 && locationManager.selectedLocationID != -1){
 			GD.Print("Remove:" + peopleHere[selectedPersonID].name + " at Location " + locationManager.selectedLocationID);
 		}
+	}
+
+	private void _on_chance_slider_value_change(float value)
+	{
+		GD.Print(value);
+		Individual individual = peopleHere[selectedPersonID];
+		individual.interactChance = (float)(value / 100.0);
 	}
 
 }

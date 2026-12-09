@@ -186,21 +186,6 @@ public partial class SelectedUI : Node
 		}
 	}
 
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("testButton"))
-		{//test button to print the selected person's opinions
-			if(peopleManager.selectedPersonID != -1)
-			{
-				Individual selectedPerson = peopleManager.peopleHere[peopleManager.selectedPersonID];
-				selectedPerson.printInfo();
-			}
-			else
-			{
-				GD.Print("No person is currently selected.");
-			}
-		}
-	}
 
 	//probablly need to make a different ui for initializing vs simulating
 	//one ui with sliders and shit

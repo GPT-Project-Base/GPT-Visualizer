@@ -80,6 +80,8 @@ public partial class Location : Control
 		gridContainer.AddChild(individual);
 		PeopleHere.Add(individual);
 
+		OpinionsManager.Instance.PeopleInLocations[LocationID].Add(individual);
+
 	}
 
 	public override void _Input(InputEvent @event)
@@ -89,7 +91,7 @@ public partial class Location : Control
 		//{
 		//	GD.Print(nameInpt.Text);
 		//}
-		if(@event.IsActionPressed("Enter")){
+		if(@event.IsActionPressed("Enter") && selectedIndicatorT.Visible == true){
 			_on_button_pressed();
 		}
 	}
