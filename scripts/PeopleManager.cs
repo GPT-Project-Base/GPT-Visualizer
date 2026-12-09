@@ -69,4 +69,10 @@ public partial class PeopleManager : Node2D
 		EmitSignal("SelectedPersonChanged", selectedPersonID);
 	}
 
+	private void _on_remove_person_button_pressed(){
+		if(selectedPersonID != -1 || locationManager.selectedLocationID != -1){
+			GD.Print("Remove:" + peopleHere[selectedPersonID].name + " at Location " + locationManager.selectedLocationID);
+		}
+	}
+
 }

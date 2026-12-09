@@ -4,7 +4,7 @@ using System;
 [GlobalClass]
 public partial class Individual : Control
 {
-	[Export] public int Frame;
+	//[Export] public int Frame;
 	[Export] public int id;
 	[Export] public String name;
 	[Export] public Label nameLabel;

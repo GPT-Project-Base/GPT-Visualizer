@@ -6,7 +6,7 @@
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 200.0
+offset_right = 256.0
 offset_bottom = 64.0
 script = ExtResource("1_n2558")
 nameLabel = NodePath("name")
@@ -28,3 +28,13 @@ offset_bottom = 49.0
 text = "name
 "
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1237654776]
+visible = false
+layout_mode = 0
+offset_left = 199.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 11
+text = "remove"
