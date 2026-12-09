@@ -33,6 +33,7 @@ text = "V: "
 [node name="valueSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=115424815]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+focus_mode = 0
 min_value = -100.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1205757330]
@@ -47,6 +48,7 @@ text = "S: "
 [node name="strengthSldier" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=899044897]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+focus_mode = 0
 value = 50.0
 
 [connection signal="value_changed" from="VBoxContainer/HBoxContainer/valueSlider" to="." method="_on_h_slider_value_changed"]

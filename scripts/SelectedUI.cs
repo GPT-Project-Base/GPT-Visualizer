@@ -83,7 +83,7 @@ public partial class SelectedUI : Node
 		Individual person = peopleManager.peopleHere[selected];
 		//GD.Print($"Updating opinion '{template.getName()}' to value {sliderValue} for selected individual '{person.name}'.");
 		//set interact chance of person to the value of the interactChanceSlider
-		person.interactChance = (float)(interactChanceSlider.Value / 100.0);
+		//person.interactChance = (float)(interactChanceSlider.Value / 100.0);
 		foreach (Opinion opinion in person.opinions)
 		{
 			if (opinion.getName() == template.getName())
@@ -93,10 +93,6 @@ public partial class SelectedUI : Node
 			}
 		}
 
-		// Create a separate opinion for this person if they don't have one yet.
-		//var newOpinion = new Opinion(template.getName());
-		//newOpinion.value = (float)(sliderValue / 100.0);
-		//person.opinions.Add(newOpinion);
 	}
 
 	//switch between location and person UI
@@ -126,17 +122,19 @@ public partial class SelectedUI : Node
 						float totalValue = 0;
 						float totalStrength = 0;
 						int count = 0;
-						if(locationManager.selectedLocationID != -1 && locationManager.selectedLocation != null)
+						int locID = locationManager.selectedLocationID;
+						if (locID != -1 && locID < OpinionsManager.Instance.PeopleInLocations.Count && locationManager.selectedLocation != null)
 						{
-							foreach (Individual individual in locationManager.selectedLocation.PeopleHere)
+							foreach(Individual individual in OpinionsManager.Instance.PeopleInLocations[locID])
 							{
-								foreach (Opinion individualOpinion in individual.opinions)
+								foreach (Opinion personOpinion in individual.opinions)
 								{
-									if (individualOpinion.getName() == opinion.getName())
+									if (personOpinion.getName() == opinion.getName())
 									{
-										totalValue += individualOpinion.value;
-										totalStrength += individualOpinion.strength;
+										totalValue += personOpinion.value;
+										totalStrength += personOpinion.strength;
 										count++;
+										break;
 									}
 								}
 							}
@@ -178,13 +176,13 @@ public partial class SelectedUI : Node
 						break;
 					}
 				}
-
 				if (!found)//only warn if there is no opinions
 					GD.PushWarning($"No opinion found for '{row.opinion.getName()}'.");
 			}
 
 		}
 	}
+
 
 
 	//probablly need to make a different ui for initializing vs simulating

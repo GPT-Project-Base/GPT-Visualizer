@@ -116,5 +116,17 @@ public partial class Location : Control
 		selectedIndicatorT.Visible = selected;
 	}
 	
+	public void removePerson(int personID)
+	{
+		foreach (Individual individual in PeopleHere)
+		{
+			if (individual.id == personID)
+			{
+				PeopleHere.Remove(individual);
+				individual.QueueFree();
+				break;
+			}
+		}
+	}
 	
 }
