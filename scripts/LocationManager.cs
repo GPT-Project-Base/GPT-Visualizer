@@ -6,7 +6,8 @@ public partial class LocationManager : Node2D
 {
 	//data
 	[Export] public Godot.Collections.Array<Location> Locations;
-	
+	public int totalLocations = 0;
+
 	//Assets
 	[Export] public GridContainer gridContainer;
 	[Export] public PackedScene locationObject;
@@ -124,6 +125,11 @@ public partial class LocationManager : Node2D
 		if (selectedLocationID > 0)
 		{
 			selectedLocationID--;
+			//skip over any locations that have been removed (i.e., null entries in the Locations array)
+			while(selectedLocationID >= 0 && Locations[selectedLocationID] == null)
+			{
+				selectedLocationID--;
+			}
 			updateUI(selectedLocationID);
 		}
 	}
@@ -134,6 +140,11 @@ public partial class LocationManager : Node2D
 		if (selectedLocationID < Locations.Count - 1)
 		{
 			selectedLocationID++;
+			//skip over any locations that have been removed (i.e., null entries in the Locations array)
+			while (selectedLocationID < totalLocations && Locations[selectedLocationID] == null)
+			{ 
+				selectedLocationID++;
+			}
 			updateUI(selectedLocationID);
 		}
 	}
@@ -144,5 +155,55 @@ public partial class LocationManager : Node2D
 		{
 			loc.isSelected(loc.LocationID == selectedLocationID);
 		}
+	}
+	
+	private void _on_remove_location_button_pressed(){
+		//remove the location from the list, opinionsmanager, and the gridcontainer
+
+		if (selectedLocationID != -1 && selectedLocationID < Locations.Count)
+		{
+			// Remove the location from the Locations array
+			Location locationToRemove = Locations[selectedLocationID];
+			Locations.RemoveAt(selectedLocationID);
+			// Remove the location from the grid container
+			gridContainer.RemoveChild(locationToRemove);
+			locationToRemove.QueueFree();
+			// Remove the corresponding column from OpinionsManager.PeopleInLocations
+			if (OpinionsManager.Instance.PeopleInLocations.Count > selectedLocationID)
+			{
+				OpinionsManager.Instance.PeopleInLocations.RemoveAt(selectedLocationID);
+			}
+			//decrement the LocationID of all locations after the removed location
+			for (int i = selectedLocationID; i < Locations.Count; i++)
+			{
+				if (Locations[i] != null)
+				{
+					Locations[i].LocationID--;
+				}
+			}
+			// Update selectedLocationID and UI
+			selectedLocationID = -1;
+			updateUI(selectedLocationID);
+		}
+	}
+	public void _on_go_button_pressed(){
+		//copy the peopleHere for every location to the OpinionsManager.PeopleInLocations
+		foreach(Location loc in Locations)
+		{
+			foreach (Individual ind in loc.PeopleHere)
+			{
+				//check if the individual is already in the OpinionsManager.PeopleInLocations for that location, if not add them as a new individual
+				if (!OpinionsManager.Instance.PeopleInLocations[loc.LocationID].Contains(ind))
+				{
+					OpinionsManager.Instance.PeopleInLocations[loc.LocationID].Add(ind);
+				}
+			}
+		}
+
+
+
+		//transition to the visualizer scene
+		var visualizerScene = "res://scenes/visualizer_scene.tscn";
+		GetTree().ChangeSceneToFile(visualizerScene);
 	}
 }

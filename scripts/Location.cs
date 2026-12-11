@@ -14,7 +14,7 @@ public partial class Location : Control
 	//[Export]
 	//public List<Individual> PeopleHere = new List<Individual>();
 	[Export] public Godot.Collections.Array<Individual> PeopleHere;
-	[Export] public int Frame;
+	//[Export] public int Frame;
 	
 	//assets
 	[Export] private Label nameLabel;

@@ -26,10 +26,10 @@ public partial class OpinionsManager : Node
 			{
 				for (int i = 0; i < PeopleInLocations.Count; i++)
 				{
-					GD.Print($"__________\nLocation {i}:");
+					//GD.Print($"__________\nLocation {i}:");
 					foreach (Individual individual in PeopleInLocations[i])
 					{
-						GD.Print($"\tIndividual {individual.id} - {individual.name}: InteractChance: {individual.interactChance}");
+						GD.Print($"Individual {individual.id} - {individual.name}\n\tLocation:{individual.locationId} \n\tInteractChance: {individual.interactChance}");
 						foreach (Opinion opinion in individual.opinions)
 						{
 							GD.Print($"\t\tOpinion: {opinion.getName()}, Value: {opinion.value}, Strength: {opinion.strength}");

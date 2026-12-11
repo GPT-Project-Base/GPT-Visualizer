@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwham8agro0p"]
 
-[ext_resource type="Script" uid="uid://bcjvwbnrohg8f" path="res://scripts/scripts/UiRow.cs" id="1_cj03f"]
+[ext_resource type="Script" uid="uid://bcjvwbnrohg8f" path="res://scripts/UiRow.cs" id="1_cj03f"]
 
 [node name="UIRow" type="HBoxContainer" unique_id=1459322371 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel", "opinionValueSlider", "opinionStrengthSlider")]
 offset_right = 248.0

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/ui_row.tscn" id="5_g4qs5"]
 [ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/average_row.tscn" id="6_s8wf2"]
 [ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_ui2jt"]
-[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scenes/InteractChanceRow.cs" id="7_s8wf2"]
+[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/InteractChanceRow.cs" id="7_s8wf2"]
 
 [node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI")]
 script = ExtResource("1_syfho")
@@ -18,18 +18,35 @@ selectedLocationLabel = NodePath("sideUI/background/Container/LocationSelectUi/C
 peopleManager = NodePath("PeopleManager")
 selectedUI = NodePath("sideUI/background/Container/ColorRect")
 
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1986620999]
+anchors_preset = -1
+anchor_right = 832.00006
+anchor_bottom = 648.00006
+offset_left = 1.0
+offset_right = -6.1035156e-05
+offset_bottom = -6.1035156e-05
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=870316023]
+layout_mode = 2
+columns = 2
+
 [node name="sideUI" type="Control" parent="." unique_id=125667393]
 layout_mode = 3
-anchors_preset = 0
-offset_left = 925.0
-offset_right = 1152.0
-offset_bottom = 648.0
+anchor_left = 840.00006
+anchor_top = 1.0
+anchor_right = 1151.0
+anchor_bottom = 648.00006
+offset_left = -8.000061
+offset_right = 1.0
+offset_bottom = -6.1035156e-05
 
 [node name="background" type="ColorRect" parent="sideUI" unique_id=932376314]
-layout_mode = 0
-offset_left = -85.0
-offset_right = 227.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.99700004
+anchor_bottom = 1.0
+offset_right = 0.95999146
+offset_bottom = 1.0
 color = Color(0.16391653, 0.17455882, 0.17667556, 1)
 
 [node name="Container" type="VBoxContainer" parent="sideUI/background" unique_id=2115946810]
@@ -207,14 +224,14 @@ offset_right = 0.11199951
 offset_bottom = -0.024047852
 text = "remove Person"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1986620999]
-offset_left = 64.0
-offset_right = 840.0
-offset_bottom = 648.0
-
-[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=870316023]
-layout_mode = 2
-columns = 2
+[node name="removeLocationButton" type="Button" parent="sideUI/background" unique_id=1615996865]
+layout_mode = 0
+offset_left = -160.0
+offset_top = 583.0
+offset_right = -23.0
+offset_bottom = 614.0
+text = "Remove location
+"
 
 [node name="PeopleManager" type="Sprite2D" parent="." unique_id=1642768312 node_paths=PackedStringArray("peopleHere", "locationManager", "selectedPersonLabel")]
 position = Vector2(0, 640)
@@ -222,6 +239,16 @@ script = ExtResource("4_4x7gm")
 peopleHere = []
 locationManager = NodePath("..")
 selectedPersonLabel = NodePath("../sideUI/background/Container/peopleSelectUi/Container/selectedPerson")
+
+[node name="GoButton" type="Button" parent="." unique_id=1885685600]
+anchors_preset = -1
+anchor_left = 368.00003
+anchor_top = 560.0
+anchor_right = 504.00003
+anchor_bottom = 600.0
+offset_left = -3.0517578e-05
+offset_right = -32.00003
+text = "Go to simulation"
 
 [connection signal="pressed" from="sideUI/background/Container/LocationSelectUi/leftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="sideUI/background/Container/LocationSelectUi/leftButton" to="PeopleManager" method="_on_selected_location_changed"]
@@ -232,4 +259,6 @@ selectedPersonLabel = NodePath("../sideUI/background/Container/peopleSelectUi/Co
 [connection signal="value_changed" from="sideUI/background/Container/ColorRect/personScroll/PersonStats/interactChanceRow/chanceSlider" to="sideUI/background/Container/ColorRect/personScroll/PersonStats/interactChanceRow" method="_on_chance_slider_value_changed"]
 [connection signal="pressed" from="sideUI/background/AddLocationButton" to="." method="_on_add_location_pressed"]
 [connection signal="pressed" from="sideUI/background/removePersonButton" to="PeopleManager" method="_on_remove_person_button_pressed"]
+[connection signal="pressed" from="sideUI/background/removeLocationButton" to="." method="_on_remove_location_button_pressed"]
 [connection signal="SelectedPersonChanged" from="PeopleManager" to="sideUI/background/Container/ColorRect" method="_on_people_manager_selected_person_changed"]
+[connection signal="pressed" from="GoButton" to="." method="_on_go_button_pressed"]

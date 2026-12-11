@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cd65c8lffhsyn" path="res://scenes/individual.tscn" id="1_gjgjs"]
 [ext_resource type="Script" uid="uid://dpp4olupflmpa" path="res://scripts/Location.cs" id="1_j6npq"]
-[ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/scripts/scroll_container.gd" id="3_nnb31"]
+[ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/scroll_container.gd" id="3_nnb31"]
 
 [node name="location" type="Control" unique_id=1223170069 node_paths=PackedStringArray("PeopleHere", "nameLabel", "gridContainer", "nameInpt", "selectedIndicatorF", "selectedIndicatorT")]
 custom_minimum_size = Vector2(384, 256)
