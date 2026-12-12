@@ -187,17 +187,43 @@ public partial class LocationManager : Node2D
 		}
 	}
 	public void _on_go_button_pressed(){
-		//copy the peopleHere for every location to the OpinionsManager.PeopleInLocations
-		foreach(Location loc in Locations)
+		//OpinionsManager.Instance.simu = true;
+
+		//copy the peopleHere for every location to the OpinionsManager.Population array
+		var savedLocations = OpinionsManager.Instance.SavedLocations;
+		savedLocations.Clear();// Clear previous saved locations
+
+		foreach (Location location in Locations)
 		{
-			foreach (Individual ind in loc.PeopleHere)
+			var locationData = new LocationData
 			{
-				//check if the individual is already in the OpinionsManager.PeopleInLocations for that location, if not add them as a new individual
-				if (!OpinionsManager.Instance.PeopleInLocations[loc.LocationID].Contains(ind))
+				Id = location.LocationID,
+				LocationName = location.LocationName
+			};
+
+			foreach (Individual individual in location.PeopleHere)
+			{
+				var personData = new PersonData
 				{
-					OpinionsManager.Instance.PeopleInLocations[loc.LocationID].Add(ind);
+					Id = individual.id,
+					Name = individual.name,
+					LocationID = location.LocationID,
+					InteractChance = individual.interactChance,
+					InfluenceChance = individual.influenceChance
+				};
+
+				foreach (Opinion opinion in individual.opinions)
+				{
+					personData.Opinions.Add(new OpinionData
+					{
+						Name = opinion.getName(),
+						Value = opinion.value,
+						Strength = opinion.strength
+					});
 				}
+				locationData.People.Add(personData);
 			}
+			savedLocations.Add(locationData);
 		}
 
 
