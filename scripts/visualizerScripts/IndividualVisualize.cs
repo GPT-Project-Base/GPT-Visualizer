@@ -7,11 +7,8 @@ public partial class IndividualVisualize : Control
 	private bool windowOpen = false;
 	
 	//nodes
-	[Export] private ColorRect statsWindow; 
 	[Export] private Button nameButton;
-	[Export] private Label statsLabel;
 	[Export] private PackedScene opinionLabel;
-	[Export] private opinionScroll scrollContainer;
 
 	[Signal] public delegate void IndividualSelectedEventHandler(PersonData personData);
 	
@@ -20,7 +17,6 @@ public partial class IndividualVisualize : Control
 	{
 		//setStatsToLabel();
 		nameButton.Text = personData.Name;
-		scrollContainer.setStatsToLabel(personData);
 	}
 	
 	private void _on_namebutton_pressed()
@@ -30,14 +26,6 @@ public partial class IndividualVisualize : Control
 		EmitSignal("IndividualSelected", personData);
 	}
 	
-	public override void _Input(InputEvent @event){
-		
-		if(@event.IsActionPressed("deselect"))
-		{
-			windowOpen = false;
-			statsWindow.Visible = false;
-		}
-	}
 	
 	
 }

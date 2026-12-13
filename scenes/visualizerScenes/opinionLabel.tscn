@@ -3,12 +3,11 @@
 [ext_resource type="Script" uid="uid://bn12qv7av6eo5" path="res://scripts/visualizerScripts/OpinionLabel.cs" id="1_hvyh2"]
 
 [node name="opinionLabels" type="HBoxContainer" unique_id=1702333804 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel")]
-custom_minimum_size = Vector2(192, 64)
+custom_minimum_size = Vector2(144, 64)
 anchors_preset = -1
-anchor_right = 0.16700001
-anchor_bottom = 0.11100001
-offset_right = -0.38401794
-offset_bottom = -7.928009
+anchor_right = 0.125
+anchor_bottom = 0.09900001
+offset_bottom = -0.15200806
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -34,7 +33,7 @@ text = "Val:"
 
 [node name="Vnumber" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1126118389]
 layout_mode = 2
-text = "0.0"
+text = "0.000"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1086813520]
 layout_mode = 2
@@ -45,4 +44,4 @@ text = "Str:"
 
 [node name="SNumber" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=444238821]
 layout_mode = 2
-text = "0.5"
+text = "0.500"

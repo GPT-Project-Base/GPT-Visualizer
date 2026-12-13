@@ -3,7 +3,7 @@ using System;
 
 public partial class LocationVisualize : ColorRect
 {
-	public LocationData locationData;
+	[Export] public LocationData locationData;
 	
 	
 	private bool windowOpen = false;
@@ -22,27 +22,20 @@ public partial class LocationVisualize : ColorRect
 		nameButton.Text = locationData.LocationName;
 		locationID = locationData.Id;
 		scrollContainer.locationID = locationID;
+		scrollContainer.locationData = locationData;
 		createPeople();
-		scrollContainer.setStatsToLabel(locationData);
-	}
-
-
-	private void _on_name_button_pressed()
-	{
-		statsWindow.Visible = !windowOpen;
-		windowOpen = !windowOpen;
-	}
-	
-	public override void _Input(InputEvent @event){
-		
-		if(@event.IsActionPressed("deselect"))
+		if(locationData.People.Count > 0)
 		{
-			//GD.Print("deselect");
-			windowOpen = false;
-			statsWindow.Visible = false;
-			
+			scrollContainer.createLabels(locationData.People[0]);
+			scrollContainer._on_name_button_pressed();
 		}
+		else
+		{
+			GD.Print("No people found in location: " + locationData.LocationName);
+		}
+		//scrollContainer.setStatsToLabel(locationData);
 	}
+
 
 	public void createPeople()
 	{
@@ -52,8 +45,10 @@ public partial class LocationVisualize : ColorRect
 			{
 				IndividualVisualize individualV = (IndividualVisualize)individualVScene.Instantiate();
 				individualV.personData = individual;
+				individualV.IndividualSelected += scrollContainer.handleSelectedIndividual;
 				peopleContainer.AddChild(individualV);
 			}
+			
 		}
 		else
 		{
