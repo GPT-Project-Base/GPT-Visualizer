@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bkeciugw4ta3f"]
+
+[ext_resource type="Script" uid="uid://bn12qv7av6eo5" path="res://scripts/visualizerScripts/OpinionLabel.cs" id="1_hvyh2"]
+
+[node name="opinionLabels" type="HBoxContainer" unique_id=1702333804 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel")]
+custom_minimum_size = Vector2(192, 64)
+anchors_preset = -1
+anchor_right = 0.16700001
+anchor_bottom = 0.11100001
+offset_right = -0.38401794
+offset_bottom = -7.928009
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+script = ExtResource("1_hvyh2")
+nameLabel = NodePath("name")
+valueLabel = NodePath("VBoxContainer/HBoxContainer/Vnumber")
+strengthLabel = NodePath("VBoxContainer/HBoxContainer2/SNumber")
+
+[node name="name" type="Label" parent="." unique_id=1253229367]
+layout_mode = 2
+text = "name: "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=298715733]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1516379282]
+layout_mode = 2
+
+[node name="Value_" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=488191064]
+layout_mode = 2
+text = "Val:"
+
+[node name="Vnumber" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1126118389]
+layout_mode = 2
+text = "0.0"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1086813520]
+layout_mode = 2
+
+[node name="Strength_" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1205077199]
+layout_mode = 2
+text = "Str:"
+
+[node name="SNumber" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=444238821]
+layout_mode = 2
+text = "0.5"

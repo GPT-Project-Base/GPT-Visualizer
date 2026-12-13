@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://l45pytq6b5xw"]
 
-[ext_resource type="Script" uid="uid://b0bjnlif0xhxr" path="res://scripts/LocationManager.cs" id="1_syfho"]
-[ext_resource type="PackedScene" uid="uid://cfjfngvb8dgb3" path="res://scenes/initializationScenes/location.tscn" id="2_f7wec"]
-[ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/PeopleManager.cs" id="4_4x7gm"]
-[ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="4_qb5r0"]
-[ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/initializationScenes/ui_row.tscn" id="5_g4qs5"]
-[ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/initializationScenes/average_row.tscn" id="6_s8wf2"]
-[ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_ui2jt"]
-[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/InteractChanceRow.cs" id="7_s8wf2"]
-[ext_resource type="Script" uid="uid://b72770jfws3im" path="res://scripts/RandomManager.cs" id="9_soj48"]
+[ext_resource type="Script" uid="uid://b0bjnlif0xhxr" path="res://scripts/LocationManager.cs" id="1_5ui2s"]
+[ext_resource type="PackedScene" uid="uid://cfjfngvb8dgb3" path="res://scenes/initializationScenes/location.tscn" id="2_hm4nu"]
+[ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="3_p3h5x"]
+[ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/initializationScenes/ui_row.tscn" id="4_ly5mu"]
+[ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/initializationScenes/average_row.tscn" id="5_l4y3g"]
+[ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_dq2eb"]
+[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/InteractChanceRow.cs" id="7_oh6iq"]
+[ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/PeopleManager.cs" id="8_jopc0"]
+[ext_resource type="Script" uid="uid://b72770jfws3im" path="res://scripts/RandomManager.cs" id="9_53ip1"]
 
 [node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI")]
-script = ExtResource("1_syfho")
+script = ExtResource("1_5ui2s")
 Locations = []
 gridContainer = NodePath("ScrollContainer/GridContainer")
-locationObject = ExtResource("2_f7wec")
+locationObject = ExtResource("2_hm4nu")
 selectedLocationLabel = NodePath("sideUI/background/Container/LocationSelectUi/Container/selectedLocationLabel")
 peopleManager = NodePath("PeopleManager")
 selectedUI = NodePath("sideUI/background/Container/ColorRect")
@@ -127,7 +127,7 @@ text = "  >  "
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 color = Color(0.1022433, 0.10224318, 0.10224324, 1)
-script = ExtResource("4_qb5r0")
+script = ExtResource("3_p3h5x")
 locationScroll = NodePath("locationScroll")
 LocationUI = NodePath("locationScroll/LocationStats")
 peopleScroll = NodePath("personScroll")
@@ -135,8 +135,8 @@ PersonUI = NodePath("personScroll/PersonStats")
 interactChanceSlider = NodePath("personScroll/PersonStats/interactChanceRow/chanceSlider")
 locationManager = NodePath("../../../..")
 peopleManager = NodePath("../../../../PeopleManager")
-uiRowScene = ExtResource("5_g4qs5")
-averageRowScene = ExtResource("6_s8wf2")
+uiRowScene = ExtResource("4_ly5mu")
+averageRowScene = ExtResource("5_l4y3g")
 
 [node name="locationScroll" type="ScrollContainer" parent="sideUI/background/Container/ColorRect" unique_id=1348189483]
 layout_mode = 1
@@ -161,7 +161,7 @@ anchors_preset = -1
 anchor_right = 0.9990001
 anchor_bottom = 1.0
 offset_right = -0.6880188
-script = ExtResource("6_ui2jt")
+script = ExtResource("6_dq2eb")
 
 [node name="PersonStats" type="VBoxContainer" parent="sideUI/background/Container/ColorRect/personScroll" unique_id=1921705550]
 layout_mode = 2
@@ -174,7 +174,7 @@ text = "Person Stats"
 [node name="interactChanceRow" type="HBoxContainer" parent="sideUI/background/Container/ColorRect/personScroll/PersonStats" unique_id=66981671 node_paths=PackedStringArray("chanceLabel", "locationManager", "peopleManager")]
 custom_minimum_size = Vector2(248, 23)
 layout_mode = 2
-script = ExtResource("7_s8wf2")
+script = ExtResource("7_oh6iq")
 chanceLabel = NodePath("VBoxContainer/interact_")
 locationManager = NodePath("../../../../../../..")
 peopleManager = NodePath("../../../../../../../PeopleManager")
@@ -236,7 +236,7 @@ text = "Remove location
 
 [node name="PeopleManager" type="Sprite2D" parent="." unique_id=1642768312 node_paths=PackedStringArray("peopleHere", "locationManager", "selectedPersonLabel")]
 position = Vector2(0, 640)
-script = ExtResource("4_4x7gm")
+script = ExtResource("8_jopc0")
 peopleHere = []
 locationManager = NodePath("..")
 selectedPersonLabel = NodePath("../sideUI/background/Container/peopleSelectUi/Container/selectedPerson")
@@ -252,7 +252,7 @@ offset_right = -32.00003
 text = "Go to simulation"
 
 [node name="RandomManager" type="Node" parent="." unique_id=1613958979 node_paths=PackedStringArray("peopleManager", "locationManager")]
-script = ExtResource("9_soj48")
+script = ExtResource("9_53ip1")
 peopleManager = NodePath("../PeopleManager")
 locationManager = NodePath("..")
 

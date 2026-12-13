@@ -233,8 +233,11 @@ public partial class LocationManager : Node2D
 
 
 		//transition to the visualizer scene
-		var visualizerScene = "res://scenes/visualizer_scene.tscn";
+		transitionToScene();
+	}
+	
+	private void transitionToScene(){
+		var visualizerScene = "res://scenes/visualizerScenes/visualizer_scene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
-
 }

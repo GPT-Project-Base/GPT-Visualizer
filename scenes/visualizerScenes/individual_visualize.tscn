@@ -1,9 +1,70 @@
 [gd_scene format=3 uid="uid://degmvq1hkla5p"]
 
-[node name="individualVisualize" type="Control" unique_id=1485193990]
+[ext_resource type="Script" uid="uid://clckcy1713pdt" path="res://scripts/visualizerScripts/IndividualVisualize.cs" id="1_f1n0m"]
+[ext_resource type="PackedScene" uid="uid://bkeciugw4ta3f" path="res://scenes/visualizerScenes/opinionLabel.tscn" id="2_mn5kl"]
+[ext_resource type="Script" uid="uid://inf2llnk67yn" path="res://scripts/visualizerScripts/opinionScroll.cs" id="3_2rb6g"]
+
+[node name="individualVisualize" type="Control" unique_id=1485193990 node_paths=PackedStringArray("statsWindow", "nameButton", "statsLabel", "scrollContainer")]
+custom_minimum_size = Vector2(384, 192)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 0.333
+anchor_bottom = 0.296
+offset_right = 0.3840027
+offset_bottom = 0.19200134
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_f1n0m")
+statsWindow = NodePath("statsWindow")
+nameButton = NodePath("ColorRect/namebutton")
+statsLabel = NodePath("statsWindow/opinionLabel")
+opinionLabel = ExtResource("2_mn5kl")
+scrollContainer = NodePath("statsWindow/ScrollContainer")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1235235091]
+custom_minimum_size = Vector2(48, 48)
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 56.0
+color = Color(0.015686275, 0.6666667, 1, 1)
+
+[node name="namebutton" type="Button" parent="ColorRect" unique_id=608018859]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 176.0
+offset_bottom = 48.0
+text = "name"
+
+[node name="statsWindow" type="ColorRect" parent="." unique_id=848983019]
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_right = 384.0
+offset_bottom = 192.0
+color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+
+[node name="opinionLabel" type="Label" parent="statsWindow" unique_id=1368207869]
+layout_mode = 0
+offset_right = 154.0
+offset_bottom = 75.0
+text = "Interact Chance: 0.5
+Opinions: 
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="statsWindow" unique_id=1503724386 node_paths=PackedStringArray("vBox")]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.29200003
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.06400299
+script = ExtResource("3_2rb6g")
+opinionLabel = ExtResource("2_mn5kl")
+vBox = NodePath("VBoxContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="statsWindow/ScrollContainer" unique_id=96308285]
+layout_mode = 2
+
+[connection signal="pressed" from="ColorRect/namebutton" to="." method="_on_namebutton_pressed"]

@@ -95,7 +95,7 @@ public partial class StartScreen : Node2D
 	private void Transition()
 	{
 		//transition to the visualizer scene
-		var visualizerScene = "res://scenes/testVisualizerScene.tscn";
+		var visualizerScene = "res://scenes/initializationScenes/testVisualizerScene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
 
