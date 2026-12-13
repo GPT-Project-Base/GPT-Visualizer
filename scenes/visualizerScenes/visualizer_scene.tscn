@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://03jq7w2iwbsy"]
+
+[ext_resource type="Script" uid="uid://cbe4gvlmd311o" path="res://scripts/visualizerScripts/VisualizerScene.cs" id="1_dvgxe"]
+
+[node name="visualizerScene" type="Node2D" unique_id=1233008133]
+script = ExtResource("1_dvgxe")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1793924537]
+offset_right = 1152.0
+offset_bottom = 576.0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=2105481724]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 3

@@ -10,6 +10,8 @@ public partial class StartScreen : Node2D
 	
 	[Export] private LineEdit nameInpt;
 	[Export] private Label ListLabel;
+	[Export] private LineEdit locationCount;
+	[Export] private LineEdit peopleCount;
 	private int opinionCount = 0;
 
 	private void _on_add_opinion_button_pressed(){
@@ -70,6 +72,29 @@ public partial class StartScreen : Node2D
 
 	private void _on_go_to_button_pressed(){
 		//go to visualizer scene
+		Transition();
+	}
+	
+	private void _on_random_initialize_button_pressed(){
+
+
+		OpinionsManager.Instance.RandomizePopulation = true;
+
+		//get the number of locations and people from the input fields
+		int numLocations = 0;
+		int numPeople = 0;
+		numLocations = int.TryParse(locationCount.Text, out numLocations) ? numLocations : 0;
+		numPeople = int.TryParse(peopleCount.Text, out numPeople) ? numPeople : 0;
+
+
+		OpinionsManager.Instance.NumLocations = numLocations;
+		OpinionsManager.Instance.NumPeople = numPeople;
+		Transition();
+	}
+
+	private void Transition()
+	{
+		//transition to the visualizer scene
 		var visualizerScene = "res://scenes/testVisualizerScene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://l45pytq6b5xw"]
 
 [ext_resource type="Script" uid="uid://b0bjnlif0xhxr" path="res://scripts/LocationManager.cs" id="1_syfho"]
-[ext_resource type="PackedScene" uid="uid://cfjfngvb8dgb3" path="res://scenes/location.tscn" id="2_f7wec"]
+[ext_resource type="PackedScene" uid="uid://cfjfngvb8dgb3" path="res://scenes/initializationScenes/location.tscn" id="2_f7wec"]
 [ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/PeopleManager.cs" id="4_4x7gm"]
 [ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="4_qb5r0"]
-[ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/ui_row.tscn" id="5_g4qs5"]
-[ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/average_row.tscn" id="6_s8wf2"]
+[ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/initializationScenes/ui_row.tscn" id="5_g4qs5"]
+[ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/initializationScenes/average_row.tscn" id="6_s8wf2"]
 [ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_ui2jt"]
 [ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/InteractChanceRow.cs" id="7_s8wf2"]
+[ext_resource type="Script" uid="uid://b72770jfws3im" path="res://scripts/RandomManager.cs" id="9_soj48"]
 
 [node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI")]
 script = ExtResource("1_syfho")
@@ -249,6 +250,11 @@ anchor_bottom = 600.0
 offset_left = -3.0517578e-05
 offset_right = -32.00003
 text = "Go to simulation"
+
+[node name="RandomManager" type="Node" parent="." unique_id=1613958979 node_paths=PackedStringArray("peopleManager", "locationManager")]
+script = ExtResource("9_soj48")
+peopleManager = NodePath("../PeopleManager")
+locationManager = NodePath("..")
 
 [connection signal="pressed" from="sideUI/background/Container/LocationSelectUi/leftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="sideUI/background/Container/LocationSelectUi/leftButton" to="PeopleManager" method="_on_selected_location_changed"]

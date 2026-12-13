@@ -19,6 +19,10 @@ public partial class OpinionsManager : Node
 	[Export] public Godot.Collections.Array<Godot.Collections.Array<Individual>> PeopleInLocations = new();
 	//[Export] public Godot.Collections.Array<Godot.Collections.Array<PersonData>> Population = new();
 	
+	public bool RandomizePopulation = false;
+	public int NumLocations = 0;
+	public int NumPeople = 0;
+
 	public bool simu = false;
 	public override void _Input(InputEvent @event)
 	{
@@ -27,6 +31,7 @@ public partial class OpinionsManager : Node
 			//print all locations and their people
 			if(!simu)
 			{
+				GD.Print("initializing Simulation");
 				if(PeopleInLocations.Count > 0)
 				{
 					for (int i = 0; i < PeopleInLocations.Count; i++)
@@ -45,6 +50,31 @@ public partial class OpinionsManager : Node
 				else
 				{
 					GD.Print("No people found.");
+				}
+				GD.Print("\n---------------\n");
+			}
+			else
+			{
+				//print all saved locations and their people
+				GD.Print("In Simulation");
+				if(SavedLocations.Count > 0)
+				{
+					for (int i = 0; i < SavedLocations.Count; i++)
+					{
+						GD.Print($"__________\nLocation {i}: {SavedLocations[i].LocationName}");
+						foreach (PersonData person in SavedLocations[i].People)
+						{
+							GD.Print($"Individual {person.Id} - {person.Name}\n\tLocation:{person.LocationID} \n\tInteractChance: {person.InteractChance}");
+							foreach (OpinionData opinion in person.Opinions)
+							{
+								GD.Print($"\t\tOpinion: {opinion.Name}, Value: {opinion.Value}, Strength: {opinion.Strength}");
+							}
+						}
+					}
+				}
+				else
+				{
+					GD.Print("No saved locations found.");
 				}
 				GD.Print("\n---------------\n");
 			}

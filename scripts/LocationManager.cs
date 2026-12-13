@@ -22,11 +22,15 @@ public partial class LocationManager : Node2D
 	{
 		if (@event.IsActionPressed("deselect"))
 		{
-			selectedLocationID = -1;
-			updateUI(selectedLocationID);
+			deselect();
 		}
 	}
-
+	
+	public void deselect(){
+		selectedLocationID = -1;
+			updateUI(selectedLocationID);
+	}
+	
 	private void updateUI(int locationID)
 	{
 		if(locationID == -1)//check if no location is selected
@@ -49,7 +53,7 @@ public partial class LocationManager : Node2D
 		AddLocation();
 	}
 
-	private void AddLocation()
+	public void AddLocation()
 	{
 		Location location = new Location();
 		
@@ -187,7 +191,7 @@ public partial class LocationManager : Node2D
 		}
 	}
 	public void _on_go_button_pressed(){
-		//OpinionsManager.Instance.simu = true;
+		OpinionsManager.Instance.simu = true;
 
 		//copy the peopleHere for every location to the OpinionsManager.Population array
 		var savedLocations = OpinionsManager.Instance.SavedLocations;
@@ -232,4 +236,5 @@ public partial class LocationManager : Node2D
 		var visualizerScene = "res://scenes/visualizer_scene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
+
 }

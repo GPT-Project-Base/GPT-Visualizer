@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dmr1b2lcimxhp"]
+
+[node name="locationVisualize" type="Control" unique_id=1494383599]
+layout_mode = 3
+anchor_right = 0.27800003
+anchor_bottom = 0.395
+offset_right = -0.25604248
+offset_bottom = 0.039993286
+grow_horizontal = 2
+grow_vertical = 2
