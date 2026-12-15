@@ -123,7 +123,7 @@ layout_mode = 2
 focus_mode = 0
 text = "  >  "
 
-[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("locationScroll", "LocationUI", "peopleScroll", "PersonUI", "interactChanceSlider", "locationManager", "peopleManager")]
+[node name="ColorRect" type="ColorRect" parent="sideUI/background/Container" unique_id=942206761 node_paths=PackedStringArray("locationScroll", "LocationUI", "peopleScroll", "PersonUI", "interactChanceSlider", "interactChanceRow", "locationManager", "peopleManager")]
 custom_minimum_size = Vector2(0, 400)
 layout_mode = 2
 color = Color(0.1022433, 0.10224318, 0.10224324, 1)
@@ -133,12 +133,14 @@ LocationUI = NodePath("locationScroll/LocationStats")
 peopleScroll = NodePath("personScroll")
 PersonUI = NodePath("personScroll/PersonStats")
 interactChanceSlider = NodePath("personScroll/PersonStats/interactChanceRow/chanceSlider")
+interactChanceRow = NodePath("personScroll/PersonStats/interactChanceRow")
 locationManager = NodePath("../../../..")
 peopleManager = NodePath("../../../../PeopleManager")
 uiRowScene = ExtResource("4_ly5mu")
 averageRowScene = ExtResource("5_l4y3g")
 
 [node name="locationScroll" type="ScrollContainer" parent="sideUI/background/Container/ColorRect" unique_id=1348189483]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.9990001
@@ -155,7 +157,6 @@ text = "Location Stats"
 horizontal_alignment = 1
 
 [node name="personScroll" type="ScrollContainer" parent="sideUI/background/Container/ColorRect" unique_id=1633880957]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.9990001

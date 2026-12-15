@@ -81,4 +81,74 @@ public partial class OpinionsManager : Node
 		}
 
 	}
+
+	public bool SaveLocationsToJson()
+	{
+		var locations = new Godot.Collections.Array();
+
+		foreach (LocationData location in SavedLocations)
+		{
+			var people = new Godot.Collections.Array();
+
+			foreach (PersonData person in location.People)
+			{
+				var opinions = new Godot.Collections.Array();
+
+				foreach (OpinionData opinion in person.Opinions)
+				{
+					opinions.Add(new Godot.Collections.Dictionary
+					{
+						["name"] = opinion.Name,
+						["value"] = opinion.Value,
+						["strength"] = opinion.Strength
+					});
+				}
+
+				people.Add(new Godot.Collections.Dictionary
+				{
+					["id"] = person.Id,
+					["name"] = person.Name,
+					["locationId"] = person.LocationID,
+					["interactChance"] = person.InteractChance,
+					["influenceChance"] = person.InfluenceChance,
+					["opinions"] = opinions
+				});
+			}
+
+			locations.Add(new Godot.Collections.Dictionary
+			{
+				["id"] = location.Id,
+				["locationName"] = location.LocationName,
+				["people"] = people
+			});
+		}
+
+		var data = new Godot.Collections.Dictionary
+		{
+			["locations"] = locations
+		};
+
+		string json = Json.Stringify(data, "\t");
+		const string path = "user://saved_locations.json";
+
+		using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Write);
+		if (file == null)
+		{
+			GD.PushError($"Could not open {path}: {Godot.FileAccess.GetOpenError()}");
+			return false;
+		}
+
+		file.StoreString(json);
+		file.Flush();
+
+		if (file.GetError() != Error.Ok)
+		{
+			GD.PushError($"Could not write {path}: {file.GetError()}");
+			return false;
+		}
+
+		GD.Print($"Saved locations to {ProjectSettings.GlobalizePath(path)}");
+		return true;
+	}
+
 }

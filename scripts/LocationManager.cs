@@ -231,6 +231,11 @@ public partial class LocationManager : Node2D
 		}
 
 
+		//save the savedLocations to a JSON file
+		if (!OpinionsManager.Instance.SaveLocationsToJson())
+		{
+			GD.PushError("The locations were not saved.");
+		}
 
 		//transition to the visualizer scene
 		transitionToScene();

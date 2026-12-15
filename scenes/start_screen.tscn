@@ -58,17 +58,17 @@ offset_bottom = 0.29595947
 text = "random initialize"
 
 [node name="maxLocationCount" type="LineEdit" parent="random stuff" unique_id=235386451]
-offset_left = 208.0
-offset_top = 512.0
-offset_right = 316.5
-offset_bottom = 559.0
+offset_left = 200.0
+offset_top = 520.0
+offset_right = 312.0
+offset_bottom = 567.0
 placeholder_text = "max locations"
 
 [node name="maxPeopleCount" type="LineEdit" parent="random stuff" unique_id=1547898423]
-offset_left = 336.0
-offset_top = 512.0
-offset_right = 444.5
-offset_bottom = 559.0
+offset_left = 328.0
+offset_top = 520.0
+offset_right = 440.0
+offset_bottom = 567.0
 placeholder_text = "max People"
 
 [connection signal="pressed" from="addOpinionButton" to="." method="_on_add_opinion_button_pressed"]

@@ -24,46 +24,19 @@ public partial class Location : Control
 	[Export] private ColorRect selectedIndicatorF;
 	[Export] private ColorRect selectedIndicatorT;
 	[Export] public PackedScene individualObject;
+	[Export] public OptionButton typeDropdown;
 
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		nameLabel.Text = "Location" + LocationID;
+		nameLabel.Text = LocationID.ToString();
+		//_on_option_button_item_selected(0);
+		//_on_option_button_item_selected();
+		int type = (int)GD.RandRange(0, 2);
+		_on_option_button_item_selected(type);
+		typeDropdown.Selected = type;
 	}
-
-	//public void AddIndividual()
-	//{//add blank individual
-	//	Individual individual = new Individual();
-		
-	//	//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
-	//	if(individualObject != null)
-	//	{
-	//		Individual individualInstance = individualObject.Instantiate<Individual>();
-	//		individualInstance.id = individual.id;
-	//		individualInstance.name = individual.name;
-	//		individualInstance.locationId = LocationID;
-	//		gridContainer.AddChild(individualInstance);
-	//		PeopleHere.Add(individualInstance);
-	//	}
-		
-	//}
-	
-	//public void AddIndividual(int id, string name)
-	//{//add individual with id and name
-	//	Individual individual = new Individual(id, name);
-	//	PeopleHere.Add(individual);
-	//	//GD.Print("Added Individual to Location " + LocationID + ". Total Individuals: " + PeopleHere.Count);
-	//	if (individualObject != null)
-	//	{
-	//		Individual individualInstance = individualObject.Instantiate<Individual>();
-	//		individualInstance.id = individual.id;
-	//		individualInstance.name = individual.name;
-	//		individualInstance.locationId = LocationID;
-	//		gridContainer.AddChild(individualInstance);
-	//	}
-		
-	//}
 	
 	public void AddIndividual(string name)
 	{//add individual with name and set id to position in list
@@ -77,6 +50,7 @@ public partial class Location : Control
 		individual.id = PeopleHere.Count + 1;
 		individual.name = name;
 		individual.locationId = LocationID;
+		individual.interactChance = 0.5F;
 		gridContainer.AddChild(individual);
 		PeopleHere.Add(individual);
 
@@ -128,5 +102,28 @@ public partial class Location : Control
 			}
 		}
 	}
-	
+	public void _on_option_button_item_selected(int ind)
+	{
+		
+		string type;
+		//switch case based on ind
+		switch (ind)
+		{
+			case 0:
+				type = "Home";
+				break;
+			case 1:
+				type = "Office";
+				break;
+			case 2:
+				type = "Restaurant";
+				break;
+			default:
+				type = "Location";
+				break;
+		}
+		GD.Print($"{ind}: "+type);
+		LocationName = LocationID + " - " + type;
+
+	}
 }

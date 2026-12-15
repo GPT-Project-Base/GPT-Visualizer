@@ -2,18 +2,129 @@
 
 [ext_resource type="Script" uid="uid://cbe4gvlmd311o" path="res://scripts/visualizerScripts/VisualizerScene.cs" id="1_dvgxe"]
 [ext_resource type="PackedScene" uid="uid://dmr1b2lcimxhp" path="res://scenes/visualizerScenes/location_visualize.tscn" id="2_5rrrg"]
+[ext_resource type="Script" uid="uid://dxisc3fo5du61" path="res://scripts/visualizerScripts/FrameNumber.cs" id="3_ywhjw"]
+[ext_resource type="Script" uid="uid://crbfc6o2x6pxu" path="res://scripts/visualizerScripts/RefreshTimer.cs" id="4_b4rma"]
+[ext_resource type="Script" uid="uid://d2akdf5s2bevd" path="res://scripts/visualizerScripts/FrameManager.cs" id="4_dfc8f"]
 
 [node name="visualizerScene" type="Node2D" unique_id=1233008133 node_paths=PackedStringArray("gridContainer")]
 script = ExtResource("1_dvgxe")
 gridContainer = NodePath("ScrollContainer/GridContainer")
 locationV = ExtResource("2_5rrrg")
 
+[node name="FrameManager" type="Node" parent="." unique_id=1433642734]
+script = ExtResource("4_dfc8f")
+
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1793924537]
 offset_right = 1152.0
-offset_bottom = 576.0
+offset_bottom = 544.0
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=2105481724]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1907139767]
+offset_top = 544.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.21601975, 0.22546658, 0.22546956, 1)
+
+[node name="FrameSelectSlider" type="HSlider" parent="ColorRect" unique_id=1436948802]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22200002
+anchor_top = 0.231
+anchor_right = 0.771
+anchor_bottom = 0.38500002
+offset_left = 0.25598145
+offset_top = -0.024000168
+offset_right = -0.1920166
+offset_bottom = -0.040000916
+
+[node name="leftButton" type="Button" parent="ColorRect" unique_id=1088832727]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.53800005
+anchor_right = 0.44400004
+anchor_bottom = 0.846
+offset_left = -0.3840332
+offset_top = 0.04799652
+offset_right = 0.5119629
+offset_bottom = 0.016029358
+text = "<"
+
+[node name="rightButton" type="Button" parent="ColorRect" unique_id=1442559271]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55600005
+anchor_top = 0.53800005
+anchor_right = 0.583
+anchor_bottom = 0.846
+offset_left = -0.51208496
+offset_top = 0.04799652
+offset_right = 0.38397217
+offset_bottom = 0.016029358
+text = ">"
+
+[node name="fullLeftButton" type="Button" parent="ColorRect" unique_id=1692207320]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.333
+anchor_top = 0.53800005
+anchor_right = 0.38900003
+anchor_bottom = 0.846
+offset_left = 0.3840027
+offset_top = 0.04799652
+offset_right = -0.12802124
+offset_bottom = 0.016029358
+text = "<<"
+
+[node name="fullRightButton" type="Button" parent="ColorRect" unique_id=585374688]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.611
+anchor_top = 0.53800005
+anchor_right = 0.66700006
+anchor_bottom = 0.846
+offset_left = 0.12799072
+offset_top = 0.04799652
+offset_right = -0.3840332
+offset_bottom = 0.016029358
+text = ">>"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect" unique_id=209372072]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45100003
+anchor_top = 0.462
+anchor_right = 0.549
+anchor_bottom = 0.92300004
+offset_left = 0.447937
+offset_top = -0.048000336
+offset_right = -0.44799805
+offset_bottom = 0.0079956055
+alignment = 1
+
+[node name="framelabel" type="Label" parent="ColorRect/HBoxContainer" unique_id=1822897013]
+layout_mode = 2
+text = "Frame:"
+
+[node name="frameNumber" type="Label" parent="ColorRect/HBoxContainer" unique_id=791127784]
+layout_mode = 2
+text = "0"
+script = ExtResource("3_ywhjw")
+
+[node name="refreshTimer" type="Timer" parent="." unique_id=53319845]
+one_shot = true
+script = ExtResource("4_b4rma")
+
+[connection signal="drag_ended" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_ended"]
+[connection signal="drag_started" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_started"]
+[connection signal="value_changed" from="ColorRect/FrameSelectSlider" to="ColorRect/HBoxContainer/frameNumber" method="_on_frame_select_slider_value_changed"]
+[connection signal="pressed" from="ColorRect/leftButton" to="FrameManager" method="_on_left_button_pressed"]
+[connection signal="pressed" from="ColorRect/rightButton" to="FrameManager" method="_on_right_button_pressed"]
+[connection signal="pressed" from="ColorRect/fullLeftButton" to="FrameManager" method="_on_full_left_button_pressed"]
+[connection signal="pressed" from="ColorRect/fullRightButton" to="FrameManager" method="_on_full_right_button_pressed"]
+[connection signal="timeout" from="refreshTimer" to="FrameManager" method="_on_refresh_timer_timeout"]

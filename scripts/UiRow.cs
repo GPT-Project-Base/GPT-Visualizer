@@ -40,26 +40,26 @@ public partial class UiRow : HBoxContainer
 
 	private void _on_h_slider_value_changed(float v){
 		value = v/100.0F;
-		valueLabel.Text = "V: " + value;
+		valueLabel.Text = "V: " + value.ToString("F3");
 	}
 	
 	private void _on_strength_sldier_value_changed(float v){
 		strength = v/100.0F;
-		strengthLabel.Text = "S: " + strength;
+		strengthLabel.Text = "S: " + strength.ToString("F3");
 	}
 
 	public void SetDisplayedValue(float newValue)
 	{
 		opinionValueSlider.SetValueNoSignal(newValue * 100);
 		value = (float)(opinionValueSlider.Value / 100.0);
-		valueLabel.Text = "V: " + value;
+		valueLabel.Text = "V: " + value.ToString("F3");
 	}
 
 	public void SetDisplayedStrength(float newStrength)
 	{
 		opinionStrengthSlider.SetValueNoSignal(newStrength * 100);
 		strength = (float)(opinionStrengthSlider.Value / 100.0);
-		strengthLabel.Text = "S: " + strength;
+		strengthLabel.Text = "S: " + strength.ToString("F3");
 	}
 
 	//public UiRow(Opinion op)

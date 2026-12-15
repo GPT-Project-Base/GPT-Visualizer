@@ -1,0 +1,63 @@
+using Godot;
+using System;
+
+public partial class FrameManager : Node
+{
+	[Export] public int Frame;
+	
+	[Export]private HSlider frameSelectSlider;
+	private FrameNumber frameNumber;
+	
+	public override void _Ready()
+	{
+		frameSelectSlider = GetNode<HSlider>($"../ColorRect/FrameSelectSlider");
+		frameNumber = GetNode<FrameNumber>($"../ColorRect/HBoxContainer/frameNumber");
+		
+	}
+	
+	private void _on_refresh_timer_timeout(){
+		refresh((int)frameSelectSlider.Value);
+	}
+	
+	public void refresh(int newFrame)
+	{
+		Frame = newFrame;
+		frameNumber.setNumberToLabel(Frame);
+		GD.Print($"Getting Frame: {Frame}");
+		frameSelectSlider.SetValueNoSignal((float)Frame);
+
+	}
+	
+	private void _on_right_button_pressed(){
+		int newFrame = Frame;
+		if(Frame < 100){
+			newFrame += 1;
+		}
+		refresh(newFrame);
+	}
+	
+	private void _on_left_button_pressed(){
+		int newFrame = Frame;
+		if(Frame > 0){
+			newFrame -= 1;
+		}
+		refresh(newFrame);
+	}
+	
+	private void _on_full_left_button_pressed(){
+		int newFrame = Frame;
+		if(Frame > 10){
+			newFrame -= 10;
+		}
+		refresh(newFrame);
+	}
+	
+	private void _on_full_right_button_pressed(){
+		int newFrame = Frame;
+		if(Frame < 90){
+			newFrame += 10;
+		}
+		refresh(newFrame);
+	}
+	
+}

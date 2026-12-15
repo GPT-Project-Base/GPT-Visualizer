@@ -1,0 +1,127 @@
+{
+	"locations": [
+		{
+			"id": 0,
+			"locationName": "0 - Office",
+			"people": [
+				{
+					"id": 1,
+					"influenceChance": 0.0,
+					"interactChance": 0.829584777355194,
+					"locationId": 0,
+					"name": "juan",
+					"opinions": [
+						{
+							"name": "123",
+							"strength": 0.813512325286865,
+							"value": -0.406554818153381
+						}
+					]
+				},
+				{
+					"id": 2,
+					"influenceChance": 0.0,
+					"interactChance": 0.924364328384399,
+					"locationId": 0,
+					"name": "steve",
+					"opinions": [
+						{
+							"name": "123",
+							"strength": 0.655493319034576,
+							"value": -0.99722683429718
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 1,
+			"locationName": "1 - Restaurant",
+			"people": []
+		},
+		{
+			"id": 2,
+			"locationName": "2 - Home",
+			"people": []
+		},
+		{
+			"id": 3,
+			"locationName": "3 - Restaurant",
+			"people": [
+				{
+					"id": 1,
+					"influenceChance": 0.0,
+					"interactChance": 0.862978518009186,
+					"locationId": 3,
+					"name": "juan",
+					"opinions": [
+						{
+							"name": "123",
+							"strength": 0.345375865697861,
+							"value": -0.626764595508575
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 4,
+			"locationName": "4 - Office",
+			"people": []
+		},
+		{
+			"id": 5,
+			"locationName": "5 - Home",
+			"people": []
+		},
+		{
+			"id": 6,
+			"locationName": "6 - Home",
+			"people": []
+		},
+		{
+			"id": 7,
+			"locationName": "7 - Home",
+			"people": []
+		},
+		{
+			"id": 8,
+			"locationName": "8 - Home",
+			"people": [
+				{
+					"id": 1,
+					"influenceChance": 0.0,
+					"interactChance": 0.754513025283813,
+					"locationId": 8,
+					"name": "micheal",
+					"opinions": [
+						{
+							"name": "123",
+							"strength": 0.191429570317268,
+							"value": -0.5771324634552
+						}
+					]
+				},
+				{
+					"id": 2,
+					"influenceChance": 0.0,
+					"interactChance": 0.815971732139587,
+					"locationId": 8,
+					"name": "anna",
+					"opinions": [
+						{
+							"name": "123",
+							"strength": 0.00159871124196798,
+							"value": 0.213309779763222
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": 9,
+			"locationName": "9 - Restaurant",
+			"people": []
+		}
+	]
+}

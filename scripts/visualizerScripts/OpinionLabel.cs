@@ -10,7 +10,7 @@ public partial class OpinionLabel : HBoxContainer
 
 	public void setName(string inp){
 		name = inp;
-		nameLabel.Text = inp + ": ";
+		nameLabel.Text = ""+inp + ":";
 	}
 	
 	public void setValue(float inp){

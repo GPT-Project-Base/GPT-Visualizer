@@ -9,6 +9,7 @@ public partial class SelectedUI : Node
 	[Export] public Container peopleScroll;
 	[Export] public VBoxContainer PersonUI;
 	[Export] private HSlider interactChanceSlider;
+	[Export] private InteractChanceRow interactChanceRow;
 	
 	[Export] public LocationManager locationManager;
 	[Export] public PeopleManager peopleManager;
@@ -158,13 +159,13 @@ public partial class SelectedUI : Node
 			Individual individual = peopleManager.peopleHere[selected];
 			//update interact chance slider to match the selected person's interact chance
 			interactChanceSlider.SetValueNoSignal(individual.interactChance * 100);
+			interactChanceRow.setTextToValue(individual.interactChance);
 
 			//get each UIrow in personUI 
 			foreach (Node child in PersonUI.GetChildren())
 			{
 				if (child is not UiRow row)//skip if not a UiRow
 					continue;
-
 				bool found = false;
 				foreach (Opinion personOpinion in individual.opinions)
 				{//check each opinion in the selected individual to see if it matches the row's opinion
@@ -183,10 +184,5 @@ public partial class SelectedUI : Node
 		}
 	}
 
-
-
-	//probablly need to make a different ui for initializing vs simulating
-	//one ui with sliders and shit
-	//another ui with just bars or numbers or text
 
 }

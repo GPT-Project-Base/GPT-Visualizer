@@ -28,8 +28,14 @@ public partial class RandomManager : Node
 		for (int i = 0; i < numLocations; i++)
 		{
 			locationManager.AddLocation();
-		}
+			
 
+		}
+		//foreach(Location location in locationManager.Locations)
+		//{
+			//set the type of location to a random index 0-2
+			//location._on_option_button_item_selected((int)GD.RandRange(0, 2));
+		//}
 
 		//add people to random locations
 		for(int i = 0; i < numPeople; i++)

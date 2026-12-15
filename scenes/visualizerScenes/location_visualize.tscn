@@ -8,9 +8,9 @@
 [node name="locationVisualize" type="ColorRect" unique_id=1347757243 node_paths=PackedStringArray("statsWindow", "peopleContainer", "scrollContainer", "nameButton")]
 custom_minimum_size = Vector2(376, 256)
 anchors_preset = -1
-anchor_right = 0.386
+anchor_right = 0.326
 anchor_bottom = 0.395
-offset_right = -68.672
+offset_right = 0.44799805
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
@@ -80,8 +80,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="opinionLabel" type="Label" parent="statsWindow/ScrollContainer/VBoxContainer" unique_id=1592889126]
+custom_minimum_size = Vector2(144, 0)
 layout_mode = 2
 text = "Average Stats
-Opinions: "
+Opinions:"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="NameButton" to="statsWindow/ScrollContainer" method="_on_name_button_pressed"]
