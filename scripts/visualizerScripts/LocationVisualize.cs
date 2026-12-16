@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class LocationVisualize : ColorRect
+public partial class LocationVisualize : Control
 {
 	[Export] public LocationData locationData;
 	

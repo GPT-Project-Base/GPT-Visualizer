@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://dpp4olupflmpa" path="res://scripts/Location.cs" id="1_j6npq"]
 [ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/scroll_container.gd" id="3_nnb31"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahknw"]
+bg_color = Color(0.30949575, 0.3979221, 0.4756959, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
 [node name="location" type="Control" unique_id=1223170069 node_paths=PackedStringArray("PeopleHere", "nameLabel", "gridContainer", "nameInpt", "selectedIndicatorF", "selectedIndicatorT", "typeDropdown")]
 custom_minimum_size = Vector2(384, 256)
 custom_maximum_size = Vector2(384, 256)
@@ -22,13 +29,21 @@ selectedIndicatorT = NodePath("TrueSelectedIndicator")
 individualObject = ExtResource("1_gjgjs")
 typeDropdown = NodePath("OptionButton")
 
+[node name="Panel" type="Panel" parent="." unique_id=1112597618]
+layout_mode = 0
+offset_right = 376.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ahknw")
+
 [node name="Label" type="Label" parent="." unique_id=1925471562]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.083000004
 anchor_bottom = 0.12100001
+offset_left = 2.0
+offset_top = 2.0
 offset_right = 0.12799835
-offset_bottom = -7.9760017
+offset_bottom = -5.9760017
 text = "ID#"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -36,8 +51,9 @@ vertical_alignment = 1
 [node name="OptionButton" type="OptionButton" parent="." unique_id=628281791]
 layout_mode = 0
 offset_left = 32.0
+offset_top = 3.0
 offset_right = 160.0
-offset_bottom = 31.0
+offset_bottom = 34.0
 theme_override_font_sizes/font_size = 16
 selected = 0
 item_count = 3
@@ -49,13 +65,17 @@ popup/item_2/text = "Restaurant"
 popup/item_2/id = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=310839879]
-custom_minimum_size = Vector2(304, 224)
+custom_minimum_size = Vector2(300, 220)
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.125
-anchor_right = 0.97900003
-anchor_bottom = 1.0
-offset_right = 0.06399536
+anchor_left = 0.0050000004
+anchor_top = 0.133
+anchor_right = 0.97400004
+anchor_bottom = 0.99200004
+offset_left = 0.07999992
+offset_top = -0.048000336
+offset_right = -0.016021729
+offset_bottom = 0.04798889
 script = ExtResource("3_nnb31")
 
 [node name="GridContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1514041198]
@@ -65,23 +85,26 @@ size_flags_horizontal = 3
 [node name="addPersonButton" type="Button" parent="." unique_id=469088998]
 layout_mode = 0
 offset_left = 168.0
+offset_top = 3.0
 offset_right = 264.0
-offset_bottom = 31.0
+offset_bottom = 34.0
 text = "add person"
 
 [node name="LineEdit" type="LineEdit" parent="." unique_id=1587049718]
 layout_mode = 0
 offset_left = 272.0
-offset_right = 376.0
-offset_bottom = 31.0
+offset_top = 3.0
+offset_right = 374.0
+offset_bottom = 34.0
 placeholder_text = "name here"
 emoji_menu_enabled = false
 
 [node name="FalseSelectedIndicator" type="ColorRect" parent="." unique_id=1461212339]
 layout_mode = 0
-offset_top = 23.0
+offset_left = 2.0
+offset_top = 25.0
 offset_right = 32.0
-offset_bottom = 32.0
+offset_bottom = 34.0
 color = Color(0.30980393, 0.30980393, 0.30980393, 1)
 
 [node name="TrueSelectedIndicator" type="ColorRect" parent="." unique_id=1567265134]

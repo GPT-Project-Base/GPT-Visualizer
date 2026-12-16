@@ -12,6 +12,7 @@ public partial class StartScreen : Node2D
 	[Export] private Label ListLabel;
 	[Export] private LineEdit locationCount;
 	[Export] private LineEdit peopleCount;
+	[Export] private LineEdit FrameInput;
 	private int opinionCount = 0;
 
 	private void _on_add_opinion_button_pressed(){
@@ -94,6 +95,9 @@ public partial class StartScreen : Node2D
 
 	private void Transition()
 	{
+		int frameCount;
+		frameCount = int.TryParse(FrameInput.Text, out frameCount) ? frameCount : 50;
+		OpinionsManager.Frames = frameCount;
 		//transition to the visualizer scene
 		var visualizerScene = "res://scenes/initializationScenes/testVisualizerScene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);

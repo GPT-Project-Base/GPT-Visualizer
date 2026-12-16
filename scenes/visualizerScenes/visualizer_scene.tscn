@@ -6,6 +6,13 @@
 [ext_resource type="Script" uid="uid://crbfc6o2x6pxu" path="res://scripts/visualizerScripts/RefreshTimer.cs" id="4_b4rma"]
 [ext_resource type="Script" uid="uid://d2akdf5s2bevd" path="res://scripts/visualizerScripts/FrameManager.cs" id="4_dfc8f"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahknw"]
+bg_color = Color(0.24405202, 0.24405208, 0.24405193, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
 [node name="visualizerScene" type="Node2D" unique_id=1233008133 node_paths=PackedStringArray("gridContainer")]
 script = ExtResource("1_dvgxe")
 gridContainer = NodePath("ScrollContainer/GridContainer")
@@ -24,11 +31,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 3
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1907139767]
+[node name="ColorRect" type="Panel" parent="." unique_id=264490623]
 offset_top = 544.0
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0.21601975, 0.22546658, 0.22546956, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ahknw")
 
 [node name="FrameSelectSlider" type="HSlider" parent="ColorRect" unique_id=1436948802]
 layout_mode = 1
@@ -41,6 +48,7 @@ offset_left = 0.25598145
 offset_top = -0.024000168
 offset_right = -0.1920166
 offset_bottom = -0.040000916
+max_value = 50.0
 
 [node name="leftButton" type="Button" parent="ColorRect" unique_id=1088832727]
 layout_mode = 1

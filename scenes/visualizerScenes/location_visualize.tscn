@@ -5,7 +5,14 @@
 [ext_resource type="Script" uid="uid://inf2llnk67yn" path="res://scripts/visualizerScripts/opinionScroll.cs" id="2_7qwe1"]
 [ext_resource type="PackedScene" uid="uid://bkeciugw4ta3f" path="res://scenes/visualizerScenes/opinionLabel.tscn" id="4_w2jut"]
 
-[node name="locationVisualize" type="ColorRect" unique_id=1347757243 node_paths=PackedStringArray("statsWindow", "peopleContainer", "scrollContainer", "nameButton")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2jut"]
+bg_color = Color(0.30980393, 0.39607844, 0.4745098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="locationVisualize" type="Panel" unique_id=1447518498 node_paths=PackedStringArray("statsWindow", "peopleContainer", "scrollContainer", "nameButton")]
 custom_minimum_size = Vector2(376, 256)
 anchors_preset = -1
 anchor_right = 0.326
@@ -14,7 +21,7 @@ offset_right = 0.44799805
 offset_bottom = 0.039993286
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.40233257, 0.4817654, 0.5479665, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_w2jut")
 script = ExtResource("1_a66p3")
 statsWindow = NodePath("statsWindow")
 individualVScene = ExtResource("2_4bsdw")
@@ -58,7 +65,7 @@ anchor_top = 0.062000003
 anchor_right = 0.97900003
 anchor_bottom = 0.96900004
 offset_left = -0.0960083
-offset_top = 0.1279993
+offset_top = -7.8720007
 offset_right = -0.104003906
 offset_bottom = -0.06401062
 color = Color(0.23231259, 0.23550662, 0.2271184, 1)
@@ -66,9 +73,8 @@ color = Color(0.23231259, 0.23550662, 0.2271184, 1)
 [node name="ScrollContainer" type="ScrollContainer" parent="statsWindow" unique_id=1228603228 node_paths=PackedStringArray("vBox", "topLabel")]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.72400004
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -0.008010864
 horizontal_scroll_mode = 0
 script = ExtResource("2_7qwe1")
 opinionLabel = ExtResource("4_w2jut")

@@ -14,6 +14,8 @@ public partial class OpinionsManager : Node
 		Instance = this;
 	}
 
+	[Export]public int Frames = 50;
+
 	//2d array of locations and individuals
 	//each column is a location, each row is an individual
 	[Export] public Godot.Collections.Array<Godot.Collections.Array<Individual>> PeopleInLocations = new();
