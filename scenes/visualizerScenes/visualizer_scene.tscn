@@ -128,6 +128,13 @@ script = ExtResource("3_ywhjw")
 one_shot = true
 script = ExtResource("4_b4rma")
 
+[node name="backButton" type="Button" parent="." unique_id=1895226309]
+offset_left = 48.0
+offset_top = 576.0
+offset_right = 120.0
+offset_bottom = 616.0
+text = "Back"
+
 [connection signal="drag_ended" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_ended"]
 [connection signal="drag_started" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_started"]
 [connection signal="value_changed" from="ColorRect/FrameSelectSlider" to="ColorRect/HBoxContainer/frameNumber" method="_on_frame_select_slider_value_changed"]
@@ -136,3 +143,4 @@ script = ExtResource("4_b4rma")
 [connection signal="pressed" from="ColorRect/fullLeftButton" to="FrameManager" method="_on_full_left_button_pressed"]
 [connection signal="pressed" from="ColorRect/fullRightButton" to="FrameManager" method="_on_full_right_button_pressed"]
 [connection signal="timeout" from="refreshTimer" to="FrameManager" method="_on_refresh_timer_timeout"]
+[connection signal="pressed" from="backButton" to="." method="_on_back_button_pressed"]

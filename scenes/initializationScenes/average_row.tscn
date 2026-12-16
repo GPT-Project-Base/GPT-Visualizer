@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbk5uje8gd73c"]
 
-[ext_resource type="Script" uid="uid://ju875qti7h3q" path="res://scripts/AverageRow.cs" id="1_02vdu"]
+[ext_resource type="Script" uid="uid://ju875qti7h3q" path="res://scripts/initializeScripts/UIElements/AverageRow.cs" id="1_02vdu"]
 
 [node name="averageRow" type="HBoxContainer" unique_id=767651932 node_paths=PackedStringArray("nameLabel", "valueLabel", "strengthLabel")]
 anchors_preset = -1

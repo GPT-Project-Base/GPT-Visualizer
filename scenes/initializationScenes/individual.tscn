@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd65c8lffhsyn"]
 
-[ext_resource type="Script" uid="uid://btqdgl3s3t085" path="res://scripts/Individual.cs" id="1_n2558"]
+[ext_resource type="Script" uid="uid://btqdgl3s3t085" path="res://scripts/initializeScripts/createdDuringRun/Individual.cs" id="1_n2558"]
 
 [node name="individual" type="Control" unique_id=970692235 node_paths=PackedStringArray("nameLabel", "opinions")]
 custom_minimum_size = Vector2(200, 50)

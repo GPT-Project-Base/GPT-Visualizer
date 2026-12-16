@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cfjfngvb8dgb3"]
 
 [ext_resource type="PackedScene" uid="uid://cd65c8lffhsyn" path="res://scenes/initializationScenes/individual.tscn" id="1_gjgjs"]
-[ext_resource type="Script" uid="uid://dpp4olupflmpa" path="res://scripts/Location.cs" id="1_j6npq"]
-[ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/scroll_container.gd" id="3_nnb31"]
+[ext_resource type="Script" uid="uid://dpp4olupflmpa" path="res://scripts/initializeScripts/createdDuringRun/Location.cs" id="1_j6npq"]
+[ext_resource type="Script" uid="uid://b0wvco7uv2o0x" path="res://scripts/initializeScripts/UIElements/scroll_container.gd" id="3_nnb31"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahknw"]
 bg_color = Color(0.30949575, 0.3979221, 0.4756959, 1)

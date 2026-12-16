@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://l45pytq6b5xw"]
 
-[ext_resource type="Script" uid="uid://b0bjnlif0xhxr" path="res://scripts/LocationManager.cs" id="1_5ui2s"]
+[ext_resource type="Script" uid="uid://b0bjnlif0xhxr" path="res://scripts/initializeScripts/Managers/LocationManager.cs" id="1_5ui2s"]
 [ext_resource type="PackedScene" uid="uid://cfjfngvb8dgb3" path="res://scenes/initializationScenes/location.tscn" id="2_hm4nu"]
-[ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/SelectedUI.cs" id="3_p3h5x"]
+[ext_resource type="Script" uid="uid://b6bcoicbqo8b6" path="res://scripts/initializeScripts/UIElements/SelectedUI.cs" id="3_p3h5x"]
 [ext_resource type="PackedScene" uid="uid://cwham8agro0p" path="res://scenes/initializationScenes/ui_row.tscn" id="4_ly5mu"]
 [ext_resource type="PackedScene" uid="uid://bbk5uje8gd73c" path="res://scenes/initializationScenes/average_row.tscn" id="5_l4y3g"]
-[ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/PersonStatsMenu.cs" id="6_dq2eb"]
-[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/InteractChanceRow.cs" id="7_oh6iq"]
-[ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/PeopleManager.cs" id="8_jopc0"]
-[ext_resource type="Script" uid="uid://b72770jfws3im" path="res://scripts/RandomManager.cs" id="9_53ip1"]
+[ext_resource type="Script" uid="uid://bdd87vn6uxl0" path="res://scripts/initializeScripts/UIElements/PersonStatsMenu.cs" id="6_dq2eb"]
+[ext_resource type="Script" uid="uid://d4gxf5kn1vibe" path="res://scripts/initializeScripts/UIElements/InteractChanceRow.cs" id="7_oh6iq"]
+[ext_resource type="Script" uid="uid://c4akebmgh2365" path="res://scripts/initializeScripts/Managers/PeopleManager.cs" id="8_jopc0"]
+[ext_resource type="Script" uid="uid://b72770jfws3im" path="res://scripts/initializeScripts/Managers/RandomManager.cs" id="9_53ip1"]
+[ext_resource type="Script" uid="uid://b1bktqdowfopi" path="res://scripts/initializeScripts/Managers/LoadManager.cs" id="10_hm4nu"]
 
-[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI")]
+[node name="Root" type="Sprite2D" unique_id=442093238 node_paths=PackedStringArray("Locations", "gridContainer", "selectedLocationLabel", "peopleManager", "selectedUI", "loadManager")]
 script = ExtResource("1_5ui2s")
 Locations = []
 gridContainer = NodePath("ScrollContainer/GridContainer")
@@ -18,6 +19,7 @@ locationObject = ExtResource("2_hm4nu")
 selectedLocationLabel = NodePath("sideUI/background/Container/LocationSelectUi/Container/selectedLocationLabel")
 peopleManager = NodePath("PeopleManager")
 selectedUI = NodePath("sideUI/background/Container/ColorRect")
+loadManager = NodePath("LoadManager")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1986620999]
 anchors_preset = -1
@@ -255,6 +257,10 @@ text = "Go to simulation"
 [node name="RandomManager" type="Node" parent="." unique_id=1613958979 node_paths=PackedStringArray("peopleManager", "locationManager")]
 script = ExtResource("9_53ip1")
 peopleManager = NodePath("../PeopleManager")
+locationManager = NodePath("..")
+
+[node name="LoadManager" type="Node" parent="." unique_id=327918104 node_paths=PackedStringArray("locationManager")]
+script = ExtResource("10_hm4nu")
 locationManager = NodePath("..")
 
 [connection signal="pressed" from="sideUI/background/Container/LocationSelectUi/leftButton" to="." method="_on_left_button_pressed"]

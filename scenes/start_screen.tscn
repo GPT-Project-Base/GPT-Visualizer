@@ -2,12 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c4lco6kwhwoem" path="res://scripts/StartScreen.cs" id="1_tx5wa"]
 
-[node name="startScreen" type="Node2D" unique_id=908688120 node_paths=PackedStringArray("nameInpt", "ListLabel", "locationCount", "peopleCount")]
+[node name="startScreen" type="Node2D" unique_id=908688120 node_paths=PackedStringArray("nameInpt", "ListLabel", "locationCount", "peopleCount", "FrameInput", "errorLabels", "errorMessage")]
 script = ExtResource("1_tx5wa")
 nameInpt = NodePath("opinionInput")
 ListLabel = NodePath("ColorRect/opinionList")
 locationCount = NodePath("random stuff/maxLocationCount")
 peopleCount = NodePath("random stuff/maxPeopleCount")
+FrameInput = NodePath("FrameInput")
+errorLabels = NodePath("ColorRect/ErrorMessage")
+errorMessage = NodePath("ColorRect/ErrorMessage/noOpinions")
 
 [node name="opinionInput" type="LineEdit" parent="." unique_id=1610429736]
 offset_left = 296.0
@@ -51,17 +54,37 @@ offset_right = 134.0
 offset_bottom = -1.0
 text = "tracked opinions:"
 
+[node name="ErrorMessage" type="HBoxContainer" parent="ColorRect" unique_id=502187793]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.513
+anchor_top = 1.026
+anchor_right = 1.0320001
+anchor_bottom = 1.102
+offset_left = 0.055999756
+offset_top = 0.0960083
+offset_right = 0.015991211
+offset_bottom = 0.9920044
+
+[node name="error" type="Label" parent="ColorRect/ErrorMessage" unique_id=1452335460]
+layout_mode = 2
+text = "error: "
+
+[node name="noOpinions" type="Label" parent="ColorRect/ErrorMessage" unique_id=945425786]
+layout_mode = 2
+
 [node name="random stuff" type="Node" parent="." unique_id=1817750576]
 
 [node name="randomInitializeButton" type="Button" parent="random stuff" unique_id=1742785451]
 anchors_preset = -1
-anchor_left = 0.41000003
-anchor_top = 0.79
-anchor_right = 0.53000003
+anchor_left = 0.40300003
+anchor_top = 0.80200005
+anchor_right = 0.528
 anchor_bottom = 0.873
-offset_left = -0.32003784
-offset_top = 0.07998657
-offset_right = 0.4399414
+offset_left = -0.25604248
+offset_top = 0.30395508
+offset_right = -0.25598145
 offset_bottom = 0.29595947
 text = "random initialize"
 
@@ -70,23 +93,30 @@ offset_left = 200.0
 offset_top = 520.0
 offset_right = 312.0
 offset_bottom = 567.0
-placeholder_text = "max locations"
+placeholder_text = "# of locations"
 
 [node name="maxPeopleCount" type="LineEdit" parent="random stuff" unique_id=1547898423]
 offset_left = 328.0
 offset_top = 520.0
 offset_right = 440.0
 offset_bottom = 567.0
-placeholder_text = "max People"
+placeholder_text = "# of People"
 
 [node name="FrameInput" type="LineEdit" parent="." unique_id=386262842]
 offset_left = 328.0
 offset_top = 456.0
 offset_right = 436.5
 offset_bottom = 504.0
-text = "50"
 placeholder_text = "# of Frames"
+
+[node name="GoFromSaved" type="Button" parent="." unique_id=925014518]
+offset_left = 464.0
+offset_top = 584.0
+offset_right = 608.0
+offset_bottom = 632.0
+text = "initialize Saved"
 
 [connection signal="pressed" from="addOpinionButton" to="." method="_on_add_opinion_button_pressed"]
 [connection signal="pressed" from="GoToButton" to="." method="_on_go_to_button_pressed"]
 [connection signal="pressed" from="random stuff/randomInitializeButton" to="." method="_on_random_initialize_button_pressed"]
+[connection signal="pressed" from="GoFromSaved" to="." method="_on_go_from_saved_pressed"]

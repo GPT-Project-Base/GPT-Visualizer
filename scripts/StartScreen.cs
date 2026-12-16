@@ -13,6 +13,8 @@ public partial class StartScreen : Node2D
 	[Export] private LineEdit locationCount;
 	[Export] private LineEdit peopleCount;
 	[Export] private LineEdit FrameInput;
+	[Export] private HBoxContainer errorLabels;
+	[Export] private Label errorMessage;
 	private int opinionCount = 0;
 
 	private void _on_add_opinion_button_pressed(){
@@ -73,7 +75,13 @@ public partial class StartScreen : Node2D
 
 	private void _on_go_to_button_pressed(){
 		//go to visualizer scene
-		Transition();
+		if (OpinionsManager.Instance.OpinionList.Count > 0)
+		{//only transition if there is at least one opinion
+			TransitionToNew();
+		}else{
+			errorLabels.Visible = true;
+			errorMessage.Text = "No opinions being tracked";
+		}
 	}
 	
 	private void _on_random_initialize_button_pressed(){
@@ -86,21 +94,38 @@ public partial class StartScreen : Node2D
 		int numPeople = 0;
 		numLocations = int.TryParse(locationCount.Text, out numLocations) ? numLocations : 0;
 		numPeople = int.TryParse(peopleCount.Text, out numPeople) ? numPeople : 0;
-
-
 		OpinionsManager.Instance.NumLocations = numLocations;
 		OpinionsManager.Instance.NumPeople = numPeople;
-		Transition();
+		if (numLocations > 0 && numPeople > 0 && OpinionsManager.Instance.OpinionList.Count > 0)
+		{//only transition if the inputs are valid & there is at least one opinion
+			TransitionToNew();
+		}else{
+			errorLabels.Visible = true;
+			errorMessage.Text = "No opinions being tracked \nor Invalid Location or People amount";
+		}
 	}
 
-	private void Transition()
+	private void TransitionToNew()
 	{
 		int frameCount;
 		frameCount = int.TryParse(FrameInput.Text, out frameCount) ? frameCount : 50;
-		OpinionsManager.Frames = frameCount;
+		OpinionsManager.Instance.Frames = frameCount;
 		//transition to the visualizer scene
 		var visualizerScene = "res://scenes/initializationScenes/testVisualizerScene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
+	
+	private void _on_go_from_saved_pressed(){
+		if (OpinionsManager.Instance.LoadLocationsFromJson())
+		{
+			TransitionToNew();
+		}
+		else
+		{
+			errorLabels.Visible = true;
+			errorMessage.Text = "No saved locations found";
+		}
+	}
+	
 
 }

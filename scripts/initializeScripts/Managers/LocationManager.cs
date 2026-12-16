@@ -16,7 +16,18 @@ public partial class LocationManager : Node2D
 	[Export] public int selectedLocationID = -1;
 	[Export] public PeopleManager peopleManager;
 	[Export] public SelectedUI selectedUI;
+	[Export] private LoadManager loadManager;
 
+	public override void _Ready(){
+		if(OpinionsManager.Instance.LoadLocationsFromJson())
+		{
+			loadManager.InitializeSavedLocations();
+		}
+		else
+		{
+			GD.Print("No saved locations found");
+		}
+	}
 
 	public override void _Input(InputEvent @event)
 	{

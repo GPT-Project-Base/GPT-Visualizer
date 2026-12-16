@@ -13,11 +13,6 @@ public partial class VisualizerScene : Node2D
 	{
 		createLocations();
 	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
 	
 	public void createLocations(){
 		//create a location with the location data
@@ -28,7 +23,15 @@ public partial class VisualizerScene : Node2D
 			locationVInstance.locationData = location;
 			gridContainer.AddChild(locationVInstance);
 		}
-
+	}
+	
+	private void _on_back_button_pressed(){
+		OpinionsManager.Instance.RandomizePopulation = false;
+		transitionToScene();
+	}
+	private void transitionToScene(){
+		var SceneDestination = "res://scenes/initializationScenes/testVisualizerScene.tscn";
+		GetTree().ChangeSceneToFile(SceneDestination);
 	}
 	
 }

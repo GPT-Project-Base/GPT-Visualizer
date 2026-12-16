@@ -11,6 +11,9 @@ public partial class FrameManager : Node
 	public override void _Ready()
 	{
 		frameSelectSlider = GetNode<HSlider>($"../ColorRect/FrameSelectSlider");
+		
+		frameSelectSlider.MaxValue = OpinionsManager.Instance.Frames;
+		
 		frameNumber = GetNode<FrameNumber>($"../ColorRect/HBoxContainer/frameNumber");
 		
 	}
