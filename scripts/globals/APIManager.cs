@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json;
 
 public partial class APIManager : Node
 {
@@ -76,15 +77,14 @@ public partial class APIManager : Node
 					OpinionStates.Add(opinionState);
 				}
 
-				//save locations for each agent to LocationStates DTO
-				foreach (LocationData location in OpinionsManager.Instance.SavedLocations)
+				//create LocationState for each agent
+				LocationStates.Add(new LocationState
 				{
-					LocationState locationState = new LocationState();
-					locationState.AgentID = personE.id;
-					locationState.LocationID = (uint)location.Id;
-					locationState.FrameID = 0;
-					LocationStates.Add(locationState);
-				}
+					AgentID = personE.id,
+					LocationID = (uint)loc.Id,
+					FrameID = 0
+				});
+
 			}
 		}
 		
@@ -213,6 +213,93 @@ public partial class APIManager : Node
 		}
 	}
 
+	private bool pollingEngine;
+	private bool stopEnginePolling;
 
+	public async Task PollEngineEvents()
+	{
+		if (pollingEngine)
+		{
+			GD.PushWarning("Engine event polling is already running.");
+			return;
+		}
+
+		pollingEngine = true;
+		stopEnginePolling = false;
+
+		try
+		{
+			while (!stopEnginePolling)
+			{
+				await GetEngineEvent();
+
+				if (!stopEnginePolling)
+					await Task.Delay(TimeSpan.FromSeconds(5));
+			}
+		}
+		finally
+		{
+			pollingEngine = false;
+		}
+	}
+
+	public void StopEnginePolling()
+	{
+		stopEnginePolling = true;
+	}
+
+	private async Task GetEngineEvent()
+	{
+		var request = new HttpRequest();
+		AddChild(request);
+		request.Timeout = 10;
+
+		try
+		{
+			Error error = request.Request("http://localhost:8080/event/engine");
+
+			if (error != Error.Ok)
+			{
+				GD.PushError($"Could not start engine event request: {error}");
+				return;
+			}
+
+			var response = await ToSignal(request, HttpRequest.SignalName.RequestCompleted);
+			var result = (HttpRequest.Result)response[0].AsInt32();
+			int statusCode = response[1].AsInt32();
+			string body = Encoding.UTF8.GetString(response[3].AsByteArray());
+
+			if (result != HttpRequest.Result.Success || statusCode != 200)
+			{
+				GD.PushError(
+					$"Engine event request failed: result={result}, HTTP={statusCode}, body={body}");
+				return;
+			}
+
+			try
+			{
+				using JsonDocument document = JsonDocument.Parse(body);
+				JsonElement root = document.RootElement;
+
+				if (root.ValueKind != JsonValueKind.Object ||
+					!root.TryGetProperty("status", out JsonElement status) ||
+					status.ValueKind != JsonValueKind.String)
+				{
+					GD.PushError($"Engine event response has no valid status: {body}");
+					return;
+				}
+
+				GD.Print($"Engine event status: {status.GetString()}");
+			}
+			catch (JsonException ex)
+			{
+				GD.PushError($"Invalid engine event JSON: {ex.Message}");
+			}
+		}
+		finally
+		{
+			request.QueueFree();
+		}
+	}
 
 }

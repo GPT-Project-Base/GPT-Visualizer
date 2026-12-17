@@ -295,6 +295,11 @@ public partial class LocationManager : Node2D
 		if (!await APIManager.Instance.SendProjectJson(json))
 			return;
 
+		_ = APIManager.Instance.PollEngineEvents();
+
+		
+
+
 		//transition to the visualizer scene
 		transitionToScene();
 	}
@@ -303,4 +308,5 @@ public partial class LocationManager : Node2D
 		var visualizerScene = "res://scenes/visualizerScenes/visualizer_scene.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
+
 }
