@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Text;
+using System.Threading.Tasks;
 
 public partial class APIManager : Node
 {
@@ -168,5 +170,49 @@ public partial class APIManager : Node
 		GD.Print($"Exported project JSON to: {ProjectSettings.GlobalizePath(path)}");
 		return json;
 	}
+
+	public async Task<bool> SendProjectJson(string json)
+	{
+		var request = new HttpRequest();
+		AddChild(request);
+		request.Timeout = 15;
+
+		try
+		{
+			Error error = request.Request(
+				"http://localhost:8080/project",
+				new[] { "Content-Type: application/json" },
+				HttpClient.Method.Post,
+				json
+			);
+
+			if (error != Error.Ok)
+			{
+				GD.PushError($"Could not start project request: {error}");
+				return false;
+			}
+
+			var response = await ToSignal(request, HttpRequest.SignalName.RequestCompleted);
+			var result = (HttpRequest.Result)response[0].AsInt32();
+			int statusCode = response[1].AsInt32();
+			string responseBody = Encoding.UTF8.GetString(response[3].AsByteArray());
+
+			if (result != HttpRequest.Result.Success || statusCode != 201)
+			{
+				GD.PushError(
+					$"Project request failed: result={result}, HTTP={statusCode}, body={responseBody}");
+				return false;
+			}
+
+			GD.Print("Project sent to backend successfully.");
+			return true;
+		}
+		finally
+		{
+			request.QueueFree();
+		}
+	}
+
+
 
 }

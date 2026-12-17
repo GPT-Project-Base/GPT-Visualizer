@@ -124,7 +124,7 @@ public partial class StartScreen : Node2D
 	{
 		//send stuff to managers
 		uint frameCount;
-		frameCount = uint.TryParse(FrameInput.Text, out frameCount) ? frameCount : 50;
+		frameCount = uint.TryParse(FrameInput.Text, out frameCount) ? frameCount : 20;
 		OpinionsManager.Instance.Frames = frameCount;
 		APIManager.Instance.MaxFrames = frameCount;
 

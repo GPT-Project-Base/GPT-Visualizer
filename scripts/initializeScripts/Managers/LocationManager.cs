@@ -211,7 +211,7 @@ public partial class LocationManager : Node2D
 			updateUI(selectedLocationID);
 		}
 	}
-	public void _on_go_button_pressed(){
+	public async void _on_go_button_pressed(){
 		OpinionsManager.Instance.simu = true;
 
 		//copy the peopleHere for every location to the OpinionsManager.Population array
@@ -287,7 +287,13 @@ public partial class LocationManager : Node2D
 
 		//save the DTO to a JSON file
 		APIManager.Instance.saveDataToDTO();
-		APIManager.Instance.SaveProjectJson("user://project.json");
+
+		string json = APIManager.Instance.ExportProjectJson("user://project.json");
+		if (json == null)
+			return;
+
+		if (!await APIManager.Instance.SendProjectJson(json))
+			return;
 
 		//transition to the visualizer scene
 		transitionToScene();
