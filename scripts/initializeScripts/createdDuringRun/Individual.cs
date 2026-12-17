@@ -7,12 +7,14 @@ public partial class Individual : Control
 	//[Export] public int Frame;
 	[Export] public int id;
 	[Export] public String name;
-	[Export] public Label nameLabel;
 	[Export] public int locationId;
-	
 	[Export] public float interactChance;
 	[Export] public float influenceChance;
 	[Export] public Godot.Collections.Array<Opinion> opinions;//range -1,1
+
+
+	[Export] public Label nameLabel;
+	//[Export] public Sprite2D Icon;
 
 	//constructor
 	public Individual()
@@ -49,4 +51,32 @@ public partial class Individual : Control
 		}
 		GD.Print("---------");
 	}
+	
+	//public void setIconFromOpinions()
+	//{
+	//	//get the average value of all opinions in the individual
+	//	float averageOpinionValue = 0;
+	//	if (opinions.Count > 0)
+	//	{
+	//		foreach (Opinion opinion in opinions)
+	//		{
+	//			averageOpinionValue += opinion.value;
+	//		}
+	//		averageOpinionValue /= opinions.Count;
+	//	}
+
+	//	//set the frame based on the average opinion value
+	//	if (averageOpinionValue > 0.5f)
+	//	{
+	//		Icon.Frame = 0;
+	//	}
+	//	else if (averageOpinionValue < -0.5f)
+	//	{
+	//		Icon.Frame = 2;
+	//	}
+	//	else
+	//	{
+	//		Icon.Frame = 1;
+	//	}
+	//}
 }

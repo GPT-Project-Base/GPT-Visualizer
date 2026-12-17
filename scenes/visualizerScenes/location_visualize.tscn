@@ -70,26 +70,29 @@ offset_right = -0.104003906
 offset_bottom = -0.06401062
 color = Color(0.23231259, 0.23550662, 0.2271184, 1)
 
+[node name="opinionLabel" type="Label" parent="statsWindow" unique_id=1592889126]
+custom_minimum_size = Vector2(144, 0)
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 23.0
+text = "Average Stats
+Opinions:"
+horizontal_alignment = 1
+
 [node name="ScrollContainer" type="ScrollContainer" parent="statsWindow" unique_id=1228603228 node_paths=PackedStringArray("vBox", "topLabel")]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 56.0
 horizontal_scroll_mode = 0
 script = ExtResource("2_7qwe1")
 opinionLabel = ExtResource("4_w2jut")
 vBox = NodePath("VBoxContainer")
-topLabel = NodePath("VBoxContainer/opinionLabel")
+topLabel = NodePath("../opinionLabel")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="statsWindow/ScrollContainer" unique_id=1723883184]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="opinionLabel" type="Label" parent="statsWindow/ScrollContainer/VBoxContainer" unique_id=1592889126]
-custom_minimum_size = Vector2(144, 0)
-layout_mode = 2
-text = "Average Stats
-Opinions:"
-horizontal_alignment = 1
 
 [connection signal="pressed" from="NameButton" to="statsWindow/ScrollContainer" method="_on_name_button_pressed"]

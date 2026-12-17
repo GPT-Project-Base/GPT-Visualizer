@@ -88,6 +88,8 @@ public partial class OpinionsManager : Node
 
 	public bool SaveLocationsToJson()
 	{
+
+
 		var locations = new Godot.Collections.Array();
 
 		foreach (LocationData location in SavedLocations)
@@ -127,9 +129,16 @@ public partial class OpinionsManager : Node
 			});
 		}
 
+		//save the amount of Frames to the json file
+		var framesDict = new Godot.Collections.Dictionary
+		{
+			["frame"] = Frames
+		};
+
 		var data = new Godot.Collections.Dictionary
 		{
-			["locations"] = locations
+			["locations"] = locations,
+			["frame"] = Frames
 		};
 
 		string json = Json.Stringify(data, "\t");

@@ -45,8 +45,6 @@ public partial class SelectedUI : Node
 			var averageRow = averageRowScene.Instantiate<AverageRow>();
 			LocationUI.AddChild(averageRow);
 			averageRow.setOpinion(op);
-			
-
 
 		}
 
@@ -93,6 +91,11 @@ public partial class SelectedUI : Node
 				return;
 			}
 		}
+
+		//Update person's Icon in the UI to match the new opinion value
+		//var icon = person.GetNode<IconIn>("Icon");
+		//icon.setIconFromOpinions();
+
 
 	}
 

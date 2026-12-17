@@ -55,7 +55,7 @@ public partial class opinionScroll : ScrollContainer
 	{
 		//for each opinion in OpinionsManager.Instance.OpinionList, instantiate an opinionLabel
 		//set the name, average value, and average strength to the opinion label's values
-		topLabel.Text = ($"Average Stats\nOpinions:");
+		topLabel.Text = ($"Average\nOpinions:");
 		if (locationData.People.Count > 0)
 		{
 			var samplePerson = locationData.People[0];
