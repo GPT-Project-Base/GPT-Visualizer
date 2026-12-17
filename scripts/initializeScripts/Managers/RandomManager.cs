@@ -6,7 +6,20 @@ public partial class RandomManager : Node
 	[Export] public PeopleManager peopleManager;
 	[Export] public LocationManager locationManager;
 
-	public Godot.Collections.Array<string> names = ["juan", "micheal", "steve", "anna", "lisa"];
+	public Godot.Collections.Array<string> names = 
+	[
+		"juan", "michael", "steve", "anna", "lisa", "bob", "barney",
+		"alice", "tom", "jerry", "susan", "nancy", "paul", "mark", "julia",
+		"john", "mary", "david", "linda", "robert", "patricia", "james",
+		"terry", "pikachu", "amelia", "benjamin", "chloe", "daniel", "emma",
+		"felix", "grace", "henry", "isabella", "jack", "karen", "leo",
+		"mia", "noah", "olivia", "oscar", "quinn", "rachel", "sam",
+		"taylor", "victoria", "william", "xavier", "zoe", "aaron",
+		"beatrice", "caleb", "delilah", "ethan", "fatima", "gideon",
+		"hannah", "ian", "jasmine", "kai", "lauren", "mateo", "nora",
+		"owen", "penelope", "quentin", "ruby", "sebastian", "tristan",
+		"ursula", "violet", "wyatt", "yasmin", "zachary"
+	];
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()

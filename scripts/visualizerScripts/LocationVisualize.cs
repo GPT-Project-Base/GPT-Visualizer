@@ -55,4 +55,28 @@ public partial class LocationVisualize : Control
 			GD.Print("No people found.");
 		}
 	}
+
+	public void ShowFrame(LocationData newData)
+	{
+		foreach (Node child in peopleContainer.GetChildren())
+		{
+			if (child is IndividualVisualize)
+			{
+				peopleContainer.RemoveChild(child);
+				child.QueueFree();
+			}
+		}
+
+		locationData = newData;
+		scrollContainer.locationData = newData;
+		scrollContainer.ClearLabels();
+
+		createPeople();
+
+		if (newData.People.Count > 0)
+		{
+			scrollContainer.createLabels(newData.People[0]);
+			scrollContainer._on_name_button_pressed();
+		}
+	}
 }

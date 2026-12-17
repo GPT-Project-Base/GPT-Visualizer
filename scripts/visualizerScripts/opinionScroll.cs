@@ -50,8 +50,21 @@ public partial class opinionScroll : ScrollContainer
 		
 	}
 
+    public void ClearLabels()
+    {
+        foreach (Node child in vBox.GetChildren())
+        {
+            if (child is OpinionLabel)
+            {
+                vBox.RemoveChild(child);
+                child.QueueFree();
+            }
+        }
 
-	public void _on_name_button_pressed()
+        topLabel.Text = "Average\nOpinions:";
+    }
+
+    public void _on_name_button_pressed()
 	{
 		//for each opinion in OpinionsManager.Instance.OpinionList, instantiate an opinionLabel
 		//set the name, average value, and average strength to the opinion label's values

@@ -126,10 +126,12 @@ text = "0"
 script = ExtResource("3_ywhjw")
 
 [node name="refreshTimer" type="Timer" parent="." unique_id=53319845]
+wait_time = 0.5
 one_shot = true
 script = ExtResource("4_b4rma")
 
 [node name="backButton" type="Button" parent="." unique_id=1895226309]
+visible = false
 offset_left = 48.0
 offset_top = 576.0
 offset_right = 120.0

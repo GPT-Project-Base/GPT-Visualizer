@@ -38,7 +38,7 @@ public partial class FrameManager : Node
 
 	private void _on_right_button_pressed(){
 		int newFrame = Frame;
-		if(Frame < 100){
+		if(Frame < APIManager.Instance.MaxFrames){
 			newFrame += 1;
 		}
 		refresh(newFrame);
@@ -62,7 +62,8 @@ public partial class FrameManager : Node
 	
 	private void _on_full_right_button_pressed(){
 		int newFrame = Frame;
-		if(Frame < 90){
+		if(Frame < APIManager.Instance.MaxFrames-10)
+		{
 			newFrame += 10;
 		}
 		refresh(newFrame);

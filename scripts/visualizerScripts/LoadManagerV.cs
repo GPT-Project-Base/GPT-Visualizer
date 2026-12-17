@@ -112,20 +112,32 @@ public partial class LoadManagerV : Node
 						$"Frame {frame} is missing opinions for agent {person.GlobalID}.");
 			}
 
-			// Replace the visible frame only after the new data is validated.
+			var views = new Dictionary<int, LocationVisualize>();
+
 			foreach (Node child in gridContainer.GetChildren())
 			{
-				gridContainer.RemoveChild(child);
-				child.QueueFree();
+				if (child is LocationVisualize view)
+					views.Add(view.locationData.Id, view);
 			}
 
-			// Use SavedLocations order so locations stay in the same grid positions.
+			// Validate before changing any displayed location.
 			foreach (LocationData source in OpinionsManager.Instance.SavedLocations)
 			{
-				var locationView = locationScene.Instantiate<LocationVisualize>();
-				locationView.locationData = locations[source.Id];
-				gridContainer.AddChild(locationView);
+				if (!views.ContainsKey(source.Id))
+					throw new InvalidOperationException(
+						$"No location view found for location {source.Id}.");
 			}
+
+			foreach (LocationData source in OpinionsManager.Instance.SavedLocations)
+				views[source.Id].ShowFrame(locations[source.Id]);
+
+			//// Use SavedLocations order so locations stay in the same grid positions.
+			//foreach (LocationData source in OpinionsManager.Instance.SavedLocations)
+			//{
+			//	var locationView = locationScene.Instantiate<LocationVisualize>();
+			//	locationView.locationData = locations[source.Id];
+			//	gridContainer.AddChild(locationView);
+			//}
 
 			return true;
 		}

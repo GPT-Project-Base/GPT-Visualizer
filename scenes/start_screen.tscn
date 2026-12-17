@@ -15,32 +15,31 @@ errorLabels = NodePath("ColorRect/ErrorMessage")
 errorMessage = NodePath("ColorRect/ErrorMessage/noOpinions")
 
 [node name="opinionInput" type="LineEdit" parent="." unique_id=1610429736]
-offset_left = 296.0
-offset_top = 272.0
-offset_right = 456.0
-offset_bottom = 303.0
-text = "water"
+offset_left = 784.0
+offset_top = 232.0
+offset_right = 944.0
+offset_bottom = 263.0
 placeholder_text = "opinion here"
 
 [node name="addOpinionButton" type="Button" parent="." unique_id=596913012]
-offset_left = 480.0
-offset_top = 272.0
-offset_right = 608.0
-offset_bottom = 303.0
+offset_left = 968.0
+offset_top = 232.0
+offset_right = 1096.0
+offset_bottom = 263.0
 text = "add opinion"
 
 [node name="GoToButton" type="Button" parent="." unique_id=1077037884]
-offset_left = 472.0
-offset_top = 464.0
-offset_right = 600.0
-offset_bottom = 495.0
+offset_left = 360.0
+offset_top = 320.0
+offset_right = 488.0
+offset_bottom = 351.0
 text = "initialize"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1525834705]
-offset_left = 816.0
-offset_top = 232.0
-offset_right = 1128.0
-offset_bottom = 536.0
+offset_left = 784.0
+offset_top = 280.0
+offset_right = 1096.0
+offset_bottom = 584.0
 color = Color(0.22959325, 0.22959325, 0.22959322, 1)
 
 [node name="opinionList" type="Label" parent="ColorRect" unique_id=526311722]
@@ -81,41 +80,49 @@ layout_mode = 2
 
 [node name="randomInitializeButton" type="Button" parent="random stuff" unique_id=1742785451]
 anchors_preset = -1
-anchor_left = 0.40300003
-anchor_top = 0.80200005
-anchor_right = 0.528
-anchor_bottom = 0.873
-offset_left = -0.25604248
-offset_top = 0.30395508
-offset_right = -0.25598145
-offset_bottom = 0.29595947
+anchor_left = 0.30600002
+anchor_top = 0.70400006
+anchor_right = 0.43100002
+anchor_bottom = 0.77500004
+offset_left = -0.5120239
+offset_top = -0.19204712
+offset_right = -0.5120239
+offset_bottom = -0.2000122
 text = "random initialize"
 
 [node name="maxLocationCount" type="LineEdit" parent="random stuff" unique_id=235386451]
-offset_left = 200.0
-offset_top = 520.0
-offset_right = 312.0
-offset_bottom = 567.0
-text = "3"
+anchors_preset = -1
+anchor_left = 0.27100003
+anchor_top = 0.605
+anchor_right = 0.36800003
+anchor_bottom = 0.67700005
+offset_left = -0.1920166
+offset_top = -0.040008545
+offset_right = 0.063964844
+offset_bottom = 0.30395508
 placeholder_text = "# of locations"
 
 [node name="maxPeopleCount" type="LineEdit" parent="random stuff" unique_id=1547898423]
-offset_left = 328.0
-offset_top = 520.0
-offset_right = 440.0
-offset_bottom = 567.0
-text = "6"
+anchors_preset = -1
+anchor_left = 0.38200003
+anchor_top = 0.605
+anchor_right = 0.47900003
+anchor_bottom = 0.679
+offset_left = -0.06402588
+offset_top = -0.040008545
+offset_right = 0.19195557
+offset_bottom = -0.9920044
 placeholder_text = "# of People"
 
 [node name="FrameInput" type="LineEdit" parent="." unique_id=386262842]
-offset_left = 328.0
-offset_top = 456.0
-offset_right = 436.5
-offset_bottom = 504.0
-text = "20"
+offset_left = 944.0
+offset_top = 144.0
+offset_right = 1052.5
+offset_bottom = 192.0
 placeholder_text = "# of Frames"
 
 [node name="GoFromSaved" type="Button" parent="." unique_id=925014518]
+visible = false
 offset_left = 464.0
 offset_top = 584.0
 offset_right = 608.0
@@ -123,20 +130,27 @@ offset_bottom = 632.0
 text = "initialize Saved"
 
 [node name="seedInput" type="LineEdit" parent="." unique_id=1134828253]
-offset_left = 200.0
-offset_top = 456.0
-offset_right = 312.0
-offset_bottom = 504.0
-text = "12345"
+offset_left = 816.0
+offset_top = 144.0
+offset_right = 928.0
+offset_bottom = 192.0
 placeholder_text = "seed #"
 
 [node name="nameInput" type="LineEdit" parent="." unique_id=372573395]
-offset_left = 72.0
-offset_top = 456.0
-offset_right = 184.0
-offset_bottom = 504.0
-text = "water"
+offset_left = 816.0
+offset_top = 80.0
+offset_right = 1053.0
+offset_bottom = 128.0
 placeholder_text = "project name"
+
+[node name="Title" type="Label" parent="." unique_id=1599851571]
+offset_left = 216.0
+offset_top = 96.0
+offset_right = 627.0
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(0.5647059, 0.88235295, 0.94509804, 1)
+theme_override_font_sizes/font_size = 71
+text = "Rendezvous"
 
 [connection signal="pressed" from="addOpinionButton" to="." method="_on_add_opinion_button_pressed"]
 [connection signal="pressed" from="GoToButton" to="." method="_on_go_to_button_pressed"]

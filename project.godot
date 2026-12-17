@@ -22,8 +22,9 @@ ApiManager="*uid://douah4l3d704y"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="ignore"
 
 [dotnet]
 
