@@ -22,7 +22,7 @@ public partial class RandomManager : Node
 		locationManager.deselect();
 	}
 
-	public void RandomlyInitializeData(int numLocations, int numPeople)
+	public void RandomlyInitializeData(uint numLocations, uint numPeople)
 	{
 		//add locations
 		for (int i = 0; i < numLocations; i++)
@@ -41,7 +41,7 @@ public partial class RandomManager : Node
 		for(int i = 0; i < numPeople; i++)
 		{
 			string randomName = names[(int)GD.RandRange(0, names.Count - 1)];
-			locationManager.Locations[GD.RandRange(0, numLocations - 1)].AddIndividual(randomName);
+			locationManager.Locations[(int)GD.RandRange(0, numLocations)].AddIndividual(randomName);
 
 			//randomize opinions for each individual
 		}

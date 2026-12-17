@@ -10,13 +10,14 @@ public partial class OpinionsManager : Node
 	//public static String e = "e";
 	
 	[Export] public Godot.Collections.Array<Opinion> OpinionList = new();
+	[Export] public Godot.Collections.Array<OpinionData> SavedOpinions = new();
 	[Export] public Godot.Collections.Array<LocationData> SavedLocations = new();
 
 	public override void _Ready(){
 		Instance = this;
 	}
 
-	[Export]public int Frames = 50;
+	[Export]public uint Frames = 50;
 
 	//2d array of locations and individuals
 	//each column is a location, each row is an individual
@@ -24,8 +25,8 @@ public partial class OpinionsManager : Node
 	//[Export] public Godot.Collections.Array<Godot.Collections.Array<PersonData>> Population = new();
 	
 	public bool RandomizePopulation = false;
-	public int NumLocations = 0;
-	public int NumPeople = 0;
+	public uint NumLocations = 0;
+	public uint NumPeople = 0;
 
 	public bool simu = false;
 	public override void _Input(InputEvent @event)
@@ -86,12 +87,26 @@ public partial class OpinionsManager : Node
 
 	}
 
+	public Godot.Collections.Array<PersonData> SavedPeople
+	{
+		get
+		{
+			var people = new Godot.Collections.Array<PersonData>();
+
+			foreach (LocationData location in SavedLocations)
+			{
+				foreach (PersonData person in location.People)
+					people.Add(person);
+			}
+
+			return people;
+		}
+	}
+
+
 	public bool SaveLocationsToJson()
 	{
-
-
 		var locations = new Godot.Collections.Array();
-
 		foreach (LocationData location in SavedLocations)
 		{
 			var people = new Godot.Collections.Array();

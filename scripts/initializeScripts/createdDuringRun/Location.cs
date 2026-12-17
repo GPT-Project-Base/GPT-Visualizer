@@ -54,8 +54,18 @@ public partial class Location : Control
 		gridContainer.AddChild(individual);
 		PeopleHere.Add(individual);
 
-		OpinionsManager.Instance.PeopleInLocations[LocationID].Add(individual);
+		OpinionsManager.Instance.PeopleInLocations[LocationID - 1].Add(individual);
 
+	}
+
+	public void SetLocationId(int id)
+	{
+		LocationID = id;
+		nameLabel.Text = id.ToString();
+		_on_option_button_item_selected(typeDropdown.Selected);
+
+		foreach (Individual person in PeopleHere)
+			person.locationId = id;
 	}
 
 	public override void _Input(InputEvent @event)

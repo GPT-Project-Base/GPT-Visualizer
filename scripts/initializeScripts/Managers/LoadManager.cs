@@ -58,8 +58,8 @@ public partial class LoadManager : Node
 
 				// Set the individual's properties based on the saved data
 				individual.id = savedPerson.Id;
-				individual.locationId = savedPerson.LocationID;
-				individual.name = savedPerson.Name;
+                individual.locationId = location.LocationID;
+                individual.name = savedPerson.Name;
 				individual.interactChance = savedPerson.InteractChance;
 				individual.influenceChance = savedPerson.InfluenceChance;
 				individual.nameLabel.Text = individual.id + " " + savedPerson.Name;

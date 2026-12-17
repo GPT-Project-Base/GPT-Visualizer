@@ -9,7 +9,7 @@ public partial class Individual : Control
 	[Export] public String name;
 	[Export] public int locationId;
 	[Export] public float interactChance;
-	[Export] public float influenceChance;
+	[Export] public float influenceChance = 0.5F;
 	[Export] public Godot.Collections.Array<Opinion> opinions;//range -1,1
 
 

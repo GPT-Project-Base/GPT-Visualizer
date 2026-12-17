@@ -13,12 +13,14 @@ public partial class StartScreen : Node2D
 	[Export] private LineEdit locationCount;
 	[Export] private LineEdit peopleCount;
 	[Export] private LineEdit FrameInput;
+	[Export] private LineEdit seedInput;
+	[Export] private LineEdit nameInput;
 	[Export] private HBoxContainer errorLabels;
 	[Export] private Label errorMessage;
 	private int opinionCount = 0;
 
 	private void _on_add_opinion_button_pressed(){
-		
+		opinionCount += 1;
 		if(nameInpt.Text != "")
 		{
 			addOpinion(nameInpt.Text);
@@ -28,22 +30,35 @@ public partial class StartScreen : Node2D
 		{
 			addOpinion(opinionCount.ToString());
 		}
-		opinionCount += 1;
+		
 	}
-	
-	public void addOpinion(String name){
-		//GD.Print(name);
+
+	public void addOpinion(string name)
+	{
+		foreach (OpinionData savedOpinion in OpinionsManager.Instance.SavedOpinions)
+		{
+			if (savedOpinion.Name == name)
+			{
+				GD.PushWarning($"An opinion named '{name}' already exists.");
+				return;
+			}
+		}
+
 		Opinion op = new Opinion(name);
 		OpinionsManager.Instance.OpinionList.Add(op);
+
+		OpinionData opD = new OpinionData
+		{
+			OpinionID = (uint)OpinionsManager.Instance.SavedOpinions.Count + 1,
+			Name = name
+		};
+		OpinionsManager.Instance.SavedOpinions.Add(opD);
 		updateLabel();
 	}
 
 	public void addOpinion()
 	{
-		GD.Print("default");
-		Opinion op = new Opinion();
-		OpinionsManager.Instance.OpinionList.Add(op);
-		updateLabel();
+		addOpinion("Burger");
 	}
 
 	private void printOpinions()
@@ -90,10 +105,10 @@ public partial class StartScreen : Node2D
 		OpinionsManager.Instance.RandomizePopulation = true;
 
 		//get the number of locations and people from the input fields
-		int numLocations = 0;
-		int numPeople = 0;
-		numLocations = int.TryParse(locationCount.Text, out numLocations) ? numLocations : 0;
-		numPeople = int.TryParse(peopleCount.Text, out numPeople) ? numPeople : 0;
+		uint numLocations = 0;
+		uint numPeople = 0;
+		numLocations = uint.TryParse(locationCount.Text, out numLocations) ? numLocations : 0;
+		numPeople = uint.TryParse(peopleCount.Text, out numPeople) ? numPeople : 0;
 		OpinionsManager.Instance.NumLocations = numLocations;
 		OpinionsManager.Instance.NumPeople = numPeople;
 		if (numLocations > 0 && numPeople > 0 && OpinionsManager.Instance.OpinionList.Count > 0)
@@ -107,11 +122,21 @@ public partial class StartScreen : Node2D
 
 	private void TransitionToNew()
 	{
-		int frameCount;
-		frameCount = int.TryParse(FrameInput.Text, out frameCount) ? frameCount : 50;
+		//send stuff to managers
+		uint frameCount;
+		frameCount = uint.TryParse(FrameInput.Text, out frameCount) ? frameCount : 50;
 		OpinionsManager.Instance.Frames = frameCount;
+		APIManager.Instance.MaxFrames = frameCount;
+
+		uint seedValue;
+		seedValue = uint.TryParse(seedInput.Text, out seedValue) ? seedValue : 0;
+		APIManager.Instance.Seed = seedValue;
+		
+		string projectName = nameInput.Text != "" ? nameInput.Text : "Project";
+		APIManager.Instance.name = projectName;
+
 		//transition to the visualizer scene
-		var visualizerScene = "res://scenes/initializationScenes/testVisualizerScene.tscn";
+		var visualizerScene = "res://scenes/initializationScenes/initialization.tscn";
 		GetTree().ChangeSceneToFile(visualizerScene);
 	}
 	

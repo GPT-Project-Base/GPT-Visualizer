@@ -7,6 +7,7 @@ public partial class LocationManager : Node2D
 	//data
 	[Export] public Godot.Collections.Array<Location> Locations;
 	public int totalLocations = 0;
+	public int nextGlobalID = 1;
 
 	//Assets
 	[Export] public GridContainer gridContainer;
@@ -18,14 +19,16 @@ public partial class LocationManager : Node2D
 	[Export] public SelectedUI selectedUI;
 	[Export] private LoadManager loadManager;
 
-	public override void _Ready(){
-		if(OpinionsManager.Instance.LoadLocationsFromJson())
+	public override void _EnterTree()
+	{
+		OpinionsManager.Instance.PeopleInLocations.Clear();
+	}
+
+	public override void _Ready()
+	{
+		if (OpinionsManager.Instance.LoadSavedLocations)
 		{
 			loadManager.InitializeSavedLocations();
-		}
-		else
-		{
-			GD.Print("No saved locations found");
 		}
 	}
 
@@ -50,8 +53,8 @@ public partial class LocationManager : Node2D
 		}
 		else
 		{
-			selectedLocationLabel.Text = "Location " + locationID;
 			selectedLocation = Locations[locationID];
+			selectedLocationLabel.Text = "Location " + selectedLocation.LocationID;
 		}
 		loopThroughLocationsAndChangecolor();
 		peopleManager._on_selected_location_changed();
@@ -66,17 +69,24 @@ public partial class LocationManager : Node2D
 
 	public void AddLocation()
 	{
+		if (OpinionsManager.Instance.PeopleInLocations.Count != Locations.Count)
+		{
+			throw new InvalidOperationException(
+				$"Location state is out of sync: {Locations.Count} locations, " +
+				$"{OpinionsManager.Instance.PeopleInLocations.Count} population entries.");
+		}
+
 		Location location = new Location();
 		
 		if (locationObject != null)
 		{
 			Location locationInstance = locationObject.Instantiate<Location>();
-			locationInstance.LocationID = Locations.Count;
+			locationInstance.LocationID = Locations.Count+1;
 			locationInstance.PersonAdded += OnPersonAdded;
 			Locations.Add(locationInstance);
 			gridContainer.AddChild(locationInstance);
 			if(selectedLocationID == -1){
-				selectedLocationID = locationInstance.LocationID;
+				selectedLocationID = Locations.Count - 1;
 				updateUI(selectedLocationID);
 			}
 
@@ -101,7 +111,7 @@ public partial class LocationManager : Node2D
 
 	private void OnPersonAdded(int locationID)
 	{
-		if (locationID == selectedLocationID)
+		if (selectedLocationID != -1 && locationID == selectedLocation.LocationID)
 		{
 			detectNewPerson();
 			if(peopleManager.selectedPersonID == -1)
@@ -193,7 +203,7 @@ public partial class LocationManager : Node2D
 			{
 				if (Locations[i] != null)
 				{
-					Locations[i].LocationID--;
+					Locations[i].SetLocationId(i + 1);
 				}
 			}
 			// Update selectedLocationID and UI
@@ -216,11 +226,22 @@ public partial class LocationManager : Node2D
 				LocationName = location.LocationName
 			};
 
+			//temp implementation
+			//add every other location to connectedIds list
+			foreach (Location otherLocation in Locations)
+			{
+				if (otherLocation.LocationID != location.LocationID)
+				{
+					locationData.connectedIds.Add((uint)otherLocation.LocationID);
+				}
+			}
+
 			foreach (Individual individual in location.PeopleHere)
 			{
 				var personData = new PersonData
 				{
 					Id = individual.id,
+					GlobalID = nextGlobalID++,
 					Name = individual.name,
 					LocationID = location.LocationID,
 					InteractChance = individual.interactChance,
@@ -229,8 +250,23 @@ public partial class LocationManager : Node2D
 
 				foreach (Opinion opinion in individual.opinions)
 				{
+					OpinionData matchingOpinion = null;
+					foreach (OpinionData savedOpinion in OpinionsManager.Instance.SavedOpinions)
+					{
+						if (savedOpinion.Name == opinion.getName())
+						{
+							matchingOpinion = savedOpinion;
+							break;
+						}
+					}
+
+					if (matchingOpinion == null)
+						throw new InvalidOperationException(
+							$"No saved opinion found for '{opinion.getName()}'.");
+
 					personData.Opinions.Add(new OpinionData
 					{
+						OpinionID = matchingOpinion.OpinionID,
 						Name = opinion.getName(),
 						Value = opinion.value,
 						Strength = opinion.strength
@@ -243,10 +279,15 @@ public partial class LocationManager : Node2D
 
 
 		//save the savedLocations to a JSON file
-		if (!OpinionsManager.Instance.SaveLocationsToJson())
-		{
-			GD.PushError("The locations were not saved.");
-		}
+		//if (!OpinionsManager.Instance.SaveLocationsToJson())
+		//{
+		//	GD.PushError("The locations were not saved.");
+		//}
+
+
+		//save the DTO to a JSON file
+		APIManager.Instance.saveDataToDTO();
+		APIManager.Instance.SaveProjectJson("user://project.json");
 
 		//transition to the visualizer scene
 		transitionToScene();
