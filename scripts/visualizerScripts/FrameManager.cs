@@ -16,8 +16,8 @@ public partial class FrameManager : Node
 		
 		frameNumber = GetNode<FrameNumber>($"../ColorRect/HBoxContainer/frameNumber");
 
-		refresh(0);
-
+		//refresh(0);
+		//make it refresh when the data is recieved
 	}
 	
 	private void _on_refresh_timer_timeout(){
