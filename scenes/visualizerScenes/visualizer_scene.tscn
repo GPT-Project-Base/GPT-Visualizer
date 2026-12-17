@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dxisc3fo5du61" path="res://scripts/visualizerScripts/FrameNumber.cs" id="3_ywhjw"]
 [ext_resource type="Script" uid="uid://crbfc6o2x6pxu" path="res://scripts/visualizerScripts/RefreshTimer.cs" id="4_b4rma"]
 [ext_resource type="Script" uid="uid://d2akdf5s2bevd" path="res://scripts/visualizerScripts/FrameManager.cs" id="4_dfc8f"]
+[ext_resource type="Script" uid="uid://bqrbcbv3xqbua" path="res://scripts/visualizerScripts/LoadManagerV.cs" id="6_slw2h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahknw"]
 bg_color = Color(0.24405202, 0.24405208, 0.24405193, 1)
@@ -134,6 +135,10 @@ offset_top = 576.0
 offset_right = 120.0
 offset_bottom = 616.0
 text = "Back"
+
+[node name="loadManager" type="Node" parent="." unique_id=129736102 node_paths=PackedStringArray("gridContainer")]
+script = ExtResource("6_slw2h")
+gridContainer = NodePath("../ScrollContainer/GridContainer")
 
 [connection signal="drag_ended" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_ended"]
 [connection signal="drag_started" from="ColorRect/FrameSelectSlider" to="refreshTimer" method="_on_frame_select_slider_drag_started"]

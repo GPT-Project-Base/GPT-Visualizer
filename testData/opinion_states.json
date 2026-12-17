@@ -1,0 +1,1010 @@
+[
+  {
+	"id": 1,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 0
+  },
+  {
+	"id": 2,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.0601449571549892,
+	"confidence": 0.742734968662262,
+	"frame": 0
+  },
+  {
+	"id": 3,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 0
+  },
+  {
+	"id": 4,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": -0.196643337607384,
+	"confidence": 0.0967667102813721,
+	"frame": 0
+  },
+  {
+	"id": 5,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.902656733989716,
+	"confidence": 0.0991680175065994,
+	"frame": 0
+  },
+  {
+	"id": 6,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.344026118516922,
+	"confidence": 0.642305135726929,
+	"frame": 0
+  },
+  {
+	"id": 7,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 1
+  },
+  {
+	"id": 8,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.0601449571549892,
+	"confidence": 0.742734968662262,
+	"frame": 1
+  },
+  {
+	"id": 9,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 1
+  },
+  {
+	"id": 10,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": -0.196643337607384,
+	"confidence": 0.0967667102813721,
+	"frame": 1
+  },
+  {
+	"id": 11,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.902656733989716,
+	"confidence": 0.0991680175065994,
+	"frame": 1
+  },
+  {
+	"id": 12,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.344026118516922,
+	"confidence": 0.642305135726929,
+	"frame": 1
+  },
+  {
+	"id": 13,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 2
+  },
+  {
+	"id": 14,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.0601449571549892,
+	"confidence": 0.742734968662262,
+	"frame": 2
+  },
+  {
+	"id": 15,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 2
+  },
+  {
+	"id": 16,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": -0.196643337607384,
+	"confidence": 0.0967667102813721,
+	"frame": 2
+  },
+  {
+	"id": 17,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.902656733989716,
+	"confidence": 0.0991680175065994,
+	"frame": 2
+  },
+  {
+	"id": 18,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.344026118516922,
+	"confidence": 0.642305135726929,
+	"frame": 2
+  },
+  {
+	"id": 19,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 3
+  },
+  {
+	"id": 20,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.0601449571549892,
+	"confidence": 0.742734968662262,
+	"frame": 3
+  },
+  {
+	"id": 21,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 3
+  },
+  {
+	"id": 22,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": -0.196643337607384,
+	"confidence": 0.0967667102813721,
+	"frame": 3
+  },
+  {
+	"id": 23,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.902656733989716,
+	"confidence": 0.0991680175065994,
+	"frame": 3
+  },
+  {
+	"id": 24,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.344026118516922,
+	"confidence": 0.642305135726929,
+	"frame": 3
+  },
+  {
+	"id": 25,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 4
+  },
+  {
+	"id": 26,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 4
+  },
+  {
+	"id": 27,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 4
+  },
+  {
+	"id": 28,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.2998188724209019,
+	"confidence": 0.0967667102813721,
+	"frame": 4
+  },
+  {
+	"id": 29,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.40751440256373966,
+	"confidence": 0.0991680175065994,
+	"frame": 4
+  },
+  {
+	"id": 30,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 4
+  },
+  {
+	"id": 31,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 5
+  },
+  {
+	"id": 32,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 5
+  },
+  {
+	"id": 33,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 5
+  },
+  {
+	"id": 34,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.2998188724209019,
+	"confidence": 0.0967667102813721,
+	"frame": 5
+  },
+  {
+	"id": 35,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.40751440256373966,
+	"confidence": 0.0991680175065994,
+	"frame": 5
+  },
+  {
+	"id": 36,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 5
+  },
+  {
+	"id": 37,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 6
+  },
+  {
+	"id": 38,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 6
+  },
+  {
+	"id": 39,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 6
+  },
+  {
+	"id": 40,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.2998188724209019,
+	"confidence": 0.0967667102813721,
+	"frame": 6
+  },
+  {
+	"id": 41,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.40751440256373966,
+	"confidence": 0.0991680175065994,
+	"frame": 6
+  },
+  {
+	"id": 42,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 6
+  },
+  {
+	"id": 43,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 7
+  },
+  {
+	"id": 44,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 7
+  },
+  {
+	"id": 45,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 7
+  },
+  {
+	"id": 46,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.2998188724209019,
+	"confidence": 0.0967667102813721,
+	"frame": 7
+  },
+  {
+	"id": 47,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.40751440256373966,
+	"confidence": 0.0991680175065994,
+	"frame": 7
+  },
+  {
+	"id": 48,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 7
+  },
+  {
+	"id": 49,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 8
+  },
+  {
+	"id": 50,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 8
+  },
+  {
+	"id": 51,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 8
+  },
+  {
+	"id": 52,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 8
+  },
+  {
+	"id": 53,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 8
+  },
+  {
+	"id": 54,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 8
+  },
+  {
+	"id": 55,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 9
+  },
+  {
+	"id": 56,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 9
+  },
+  {
+	"id": 57,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 9
+  },
+  {
+	"id": 58,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 9
+  },
+  {
+	"id": 59,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 9
+  },
+  {
+	"id": 60,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 9
+  },
+  {
+	"id": 61,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 10
+  },
+  {
+	"id": 62,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 10
+  },
+  {
+	"id": 63,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 10
+  },
+  {
+	"id": 64,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 10
+  },
+  {
+	"id": 65,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 10
+  },
+  {
+	"id": 66,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 10
+  },
+  {
+	"id": 67,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 11
+  },
+  {
+	"id": 68,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 11
+  },
+  {
+	"id": 69,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 11
+  },
+  {
+	"id": 70,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 11
+  },
+  {
+	"id": 71,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 11
+  },
+  {
+	"id": 72,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 11
+  },
+  {
+	"id": 73,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 12
+  },
+  {
+	"id": 74,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 12
+  },
+  {
+	"id": 75,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 12
+  },
+  {
+	"id": 76,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 12
+  },
+  {
+	"id": 77,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 12
+  },
+  {
+	"id": 78,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 12
+  },
+  {
+	"id": 79,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 13
+  },
+  {
+	"id": 80,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.09666130509197476,
+	"confidence": 0.742734968662262,
+	"frame": 13
+  },
+  {
+	"id": 81,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 13
+  },
+  {
+	"id": 82,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.34845596641035537,
+	"confidence": 0.0967667102813721,
+	"frame": 13
+  },
+  {
+	"id": 83,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 13
+  },
+  {
+	"id": 84,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 13
+  },
+  {
+	"id": 85,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 14
+  },
+  {
+	"id": 86,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 14
+  },
+  {
+	"id": 87,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 14
+  },
+  {
+	"id": 88,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.1474335976855407,
+	"confidence": 0.0967667102813721,
+	"frame": 14
+  },
+  {
+	"id": 89,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 14
+  },
+  {
+	"id": 90,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 14
+  },
+  {
+	"id": 91,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 15
+  },
+  {
+	"id": 92,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 15
+  },
+  {
+	"id": 93,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 15
+  },
+  {
+	"id": 94,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.1474335976855407,
+	"confidence": 0.0967667102813721,
+	"frame": 15
+  },
+  {
+	"id": 95,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 15
+  },
+  {
+	"id": 96,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 15
+  },
+  {
+	"id": 97,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 16
+  },
+  {
+	"id": 98,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 16
+  },
+  {
+	"id": 99,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 16
+  },
+  {
+	"id": 100,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.1474335976855407,
+	"confidence": 0.0967667102813721,
+	"frame": 16
+  },
+  {
+	"id": 101,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.3590066136016145,
+	"confidence": 0.0991680175065994,
+	"frame": 16
+  },
+  {
+	"id": 102,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 16
+  },
+  {
+	"id": 103,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 17
+  },
+  {
+	"id": 104,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 17
+  },
+  {
+	"id": 105,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 17
+  },
+  {
+	"id": 106,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.24298349327632418,
+	"confidence": 0.0967667102813721,
+	"frame": 17
+  },
+  {
+	"id": 107,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.2637107439167222,
+	"confidence": 0.0991680175065994,
+	"frame": 17
+  },
+  {
+	"id": 108,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 17
+  },
+  {
+	"id": 109,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 18
+  },
+  {
+	"id": 110,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 18
+  },
+  {
+	"id": 111,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 18
+  },
+  {
+	"id": 112,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.24298349327632418,
+	"confidence": 0.0967667102813721,
+	"frame": 18
+  },
+  {
+	"id": 113,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.2637107439167222,
+	"confidence": 0.0991680175065994,
+	"frame": 18
+  },
+  {
+	"id": 114,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 18
+  },
+  {
+	"id": 115,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 19
+  },
+  {
+	"id": 116,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 19
+  },
+  {
+	"id": 117,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 19
+  },
+  {
+	"id": 118,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.24298349327632418,
+	"confidence": 0.0967667102813721,
+	"frame": 19
+  },
+  {
+	"id": 119,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.2637107439167222,
+	"confidence": 0.0991680175065994,
+	"frame": 19
+  },
+  {
+	"id": 120,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 19
+  },
+  {
+	"id": 121,
+	"agent_id": 1,
+	"opinion_id": 1,
+	"value": 0.172397598624229,
+	"confidence": 0.521073222160339,
+	"frame": 20
+  },
+  {
+	"id": 122,
+	"agent_id": 2,
+	"opinion_id": 1,
+	"value": -0.03940475069096706,
+	"confidence": 0.742734968662262,
+	"frame": 20
+  },
+  {
+	"id": 123,
+	"agent_id": 3,
+	"opinion_id": 1,
+	"value": 0.659296631813049,
+	"confidence": 0.749624729156494,
+	"frame": 20
+  },
+  {
+	"id": 124,
+	"agent_id": 4,
+	"opinion_id": 1,
+	"value": 0.24298349327632418,
+	"confidence": 0.0967667102813721,
+	"frame": 20
+  },
+  {
+	"id": 125,
+	"agent_id": 5,
+	"opinion_id": 1,
+	"value": 0.2637107439167222,
+	"confidence": 0.0991680175065994,
+	"frame": 20
+  },
+  {
+	"id": 126,
+	"agent_id": 6,
+	"opinion_id": 1,
+	"value": -0.29325470177540286,
+	"confidence": 0.642305135726929,
+	"frame": 20
+  }
+]

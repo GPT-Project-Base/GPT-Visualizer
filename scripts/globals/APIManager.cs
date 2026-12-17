@@ -234,7 +234,7 @@ public partial class APIManager : Node
 				await GetEngineEvent();
 
 				if (!stopEnginePolling)
-					await Task.Delay(TimeSpan.FromSeconds(5));
+					await Task.Delay(TimeSpan.FromSeconds(1));
 			}
 		}
 		finally
@@ -289,7 +289,16 @@ public partial class APIManager : Node
 					return;
 				}
 
-				GD.Print($"Engine event status: {status.GetString()}");
+				string engineStatus = status.GetString();
+				GD.Print($"Engine event status: {engineStatus}");
+
+				if (engineStatus == "DONE")
+				{
+					StopEnginePolling();
+
+					if (!await DownloadProjectStates())
+						GD.PushError("Engine finished, but downloading project states failed.");
+				}
 			}
 			catch (JsonException ex)
 			{
@@ -300,6 +309,91 @@ public partial class APIManager : Node
 		{
 			request.QueueFree();
 		}
+	}
+
+	public async Task<bool> DownloadProjectStates()
+	{
+		var request = new HttpRequest();
+		AddChild(request);
+		request.Timeout = 15;
+
+		try
+		{
+			Error error = request.Request("http://localhost:8080/project/state");
+			if (error != Error.Ok)
+			{
+				GD.PushError($"Could not start state request: {error}");
+				return false;
+			}
+
+			var response = await ToSignal(request, HttpRequest.SignalName.RequestCompleted);
+			var result = (HttpRequest.Result)response[0].AsInt32();
+			int statusCode = response[1].AsInt32();
+			string body = Encoding.UTF8.GetString(response[3].AsByteArray());
+
+			if (result != HttpRequest.Result.Success || statusCode != 200)
+			{
+				GD.PushError(
+					$"State request failed: result={result}, HTTP={statusCode}, body={body}");
+				return false;
+			}
+
+			try
+			{
+				using JsonDocument document = JsonDocument.Parse(body);
+				JsonElement root = document.RootElement;
+
+				if (root.ValueKind != JsonValueKind.Object ||
+					!root.TryGetProperty("opinion_states", out JsonElement opinions) ||
+					opinions.ValueKind != JsonValueKind.Array ||
+					!root.TryGetProperty("location_states", out JsonElement locations) ||
+					locations.ValueKind != JsonValueKind.Array)
+				{
+					GD.PushError("State response is missing opinion_states or location_states arrays.");
+					return false;
+				}
+
+				if (!SaveStateFile("user://opinion_states.json", opinions.GetRawText()))
+					return false;
+
+				if (!SaveStateFile("user://location_states.json", locations.GetRawText()))
+					return false;
+
+				GD.Print("Downloaded opinion and location states.");
+				return true;
+			}
+			catch (JsonException ex)
+			{
+				GD.PushError($"Invalid project state JSON: {ex.Message}");
+				return false;
+			}
+		}
+		finally
+		{
+			request.QueueFree();
+		}
+	}
+
+	private bool SaveStateFile(string path, string json)
+	{
+		using var file = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Write);
+		if (file == null)
+		{
+			GD.PushError($"Could not open {path}: {Godot.FileAccess.GetOpenError()}");
+			return false;
+		}
+
+		file.StoreString(json);
+		file.Flush();
+
+		if (file.GetError() != Error.Ok)
+		{
+			GD.PushError($"Could not write {path}: {file.GetError()}");
+			return false;
+		}
+
+		GD.Print($"Saved states to {ProjectSettings.GlobalizePath(path)}");
+		return true;
 	}
 
 }

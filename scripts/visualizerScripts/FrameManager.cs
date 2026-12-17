@@ -15,22 +15,27 @@ public partial class FrameManager : Node
 		frameSelectSlider.MaxValue = OpinionsManager.Instance.Frames;
 		
 		frameNumber = GetNode<FrameNumber>($"../ColorRect/HBoxContainer/frameNumber");
-		
+
+		refresh(0);
+
 	}
 	
 	private void _on_refresh_timer_timeout(){
 		refresh((int)frameSelectSlider.Value);
 	}
-	
+
 	public void refresh(int newFrame)
 	{
+		var loader = GetNode<LoadManagerV>("../loadManager");
+		if (!loader.LoadFrame(newFrame))
+			return;
+
 		Frame = newFrame;
 		frameNumber.setNumberToLabel(Frame);
 		GD.Print($"Getting Frame: {Frame}");
 		frameSelectSlider.SetValueNoSignal((float)Frame);
-
 	}
-	
+
 	private void _on_right_button_pressed(){
 		int newFrame = Frame;
 		if(Frame < 100){
